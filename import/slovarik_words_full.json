@@ -1,0 +1,2586 @@
+{
+  "app": "Английский словарик",
+  "version": "2026-12-19",
+  "language_pair": [
+    "en",
+    "ru"
+  ],
+  "decks": [
+    {
+      "id": "connectors",
+      "name": "Связки",
+      "sections": [
+        {
+          "name": "Добавить мысль",
+          "words": [
+            {
+              "id": "c:also",
+              "en": "also",
+              "ru": "также",
+              "example": {
+                "sentence": "I ___ need a bigger wrench.",
+                "answer": "also"
+              }
+            },
+            {
+              "id": "c:besides",
+              "en": "besides",
+              "ru": "кроме того",
+              "example": {
+                "sentence": "I don't want to go. ___, it's raining.",
+                "answer": "besides"
+              }
+            },
+            {
+              "id": "c:moreover",
+              "en": "moreover",
+              "ru": "более того",
+              "example": {
+                "sentence": "The job is hard. ___, the pay is low.",
+                "answer": "moreover"
+              }
+            },
+            {
+              "id": "c:in addition",
+              "en": "in addition",
+              "ru": "вдобавок",
+              "example": {
+                "sentence": "___ to welding, I install ducts.",
+                "answer": "in addition"
+              }
+            },
+            {
+              "id": "c:furthermore",
+              "en": "furthermore",
+              "ru": "к тому же",
+              "example": {
+                "sentence": "The valve leaks. ___, it's the wrong size.",
+                "answer": "furthermore"
+              }
+            },
+            {
+              "id": "c:as well",
+              "en": "as well",
+              "ru": "тоже, также (в конце фразы)",
+              "example": {
+                "sentence": "Can you bring the clamps ___?",
+                "answer": "as well"
+              }
+            },
+            {
+              "id": "c:on top of that",
+              "en": "on top of that",
+              "ru": "плюс ко всему",
+              "example": {
+                "sentence": "I was late, and ___, I forgot my helmet.",
+                "answer": "on top of that"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Противопоставить",
+          "words": [
+            {
+              "id": "c:however",
+              "en": "however",
+              "ru": "однако",
+              "example": {
+                "sentence": "The pipe fits. ___, the flange is wrong.",
+                "answer": "however"
+              }
+            },
+            {
+              "id": "c:although",
+              "en": "although",
+              "ru": "хотя",
+              "example": {
+                "sentence": "___ I was tired, I finished the job.",
+                "answer": "although"
+              }
+            },
+            {
+              "id": "c:even though",
+              "en": "even though",
+              "ru": "даже несмотря на то что",
+              "example": {
+                "sentence": "He came to work ___ he was sick.",
+                "answer": "even though"
+              }
+            },
+            {
+              "id": "c:instead",
+              "en": "instead",
+              "ru": "вместо этого",
+              "example": {
+                "sentence": "We had no copper pipe, so we used steel ___.",
+                "answer": "instead"
+              }
+            },
+            {
+              "id": "c:on the other hand",
+              "en": "on the other hand",
+              "ru": "с другой стороны",
+              "example": {
+                "sentence": "The job is hard. ___, the pay is good.",
+                "answer": "on the other hand"
+              }
+            },
+            {
+              "id": "c:anyway",
+              "en": "anyway",
+              "ru": "так или иначе, в любом случае",
+              "example": {
+                "sentence": "It's raining, but I'll go ___.",
+                "answer": "anyway"
+              }
+            },
+            {
+              "id": "c:still",
+              "en": "still",
+              "ru": "всё же, тем не менее",
+              "example": {
+                "sentence": "I checked it twice, but it ___ leaks.",
+                "answer": "still"
+              }
+            },
+            {
+              "id": "c:despite",
+              "en": "despite",
+              "ru": "несмотря на",
+              "example": {
+                "sentence": "We finished on time ___ the problems.",
+                "answer": "despite"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Причина и следствие",
+          "words": [
+            {
+              "id": "c:because of",
+              "en": "because of",
+              "ru": "из-за",
+              "example": {
+                "sentence": "We stopped work ___ the rain.",
+                "answer": "because of"
+              }
+            },
+            {
+              "id": "c:due to",
+              "en": "due to",
+              "ru": "по причине, из-за",
+              "example": {
+                "sentence": "The test was delayed ___ a leak.",
+                "answer": "due to"
+              }
+            },
+            {
+              "id": "c:since",
+              "en": "since",
+              "ru": "поскольку",
+              "example": {
+                "sentence": "___ you're here, help me lift this.",
+                "answer": "since"
+              }
+            },
+            {
+              "id": "c:so",
+              "en": "so",
+              "ru": "поэтому, так что",
+              "example": {
+                "sentence": "The pipe was too long, ___ I cut it.",
+                "answer": "so"
+              }
+            },
+            {
+              "id": "c:therefore",
+              "en": "therefore",
+              "ru": "следовательно",
+              "example": {
+                "sentence": "The weld has cracks. ___, we must redo it.",
+                "answer": "therefore"
+              }
+            },
+            {
+              "id": "c:as a result",
+              "en": "as a result",
+              "ru": "в результате",
+              "example": {
+                "sentence": "The valve was open. ___, water leaked everywhere.",
+                "answer": "as a result"
+              }
+            },
+            {
+              "id": "c:that's why",
+              "en": "that's why",
+              "ru": "вот почему",
+              "example": {
+                "sentence": "I forgot my key. ___ I'm late.",
+                "answer": "that's why"
+              }
+            },
+            {
+              "id": "c:otherwise",
+              "en": "otherwise",
+              "ru": "иначе, в противном случае",
+              "example": {
+                "sentence": "Wear your glasses, ___ you can hurt your eyes.",
+                "answer": "otherwise"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Уточнить и объяснить",
+          "words": [
+            {
+              "id": "c:essentially",
+              "en": "essentially",
+              "ru": "по сути",
+              "example": {
+                "sentence": "___, the system is the same as before.",
+                "answer": "essentially"
+              }
+            },
+            {
+              "id": "c:basically",
+              "en": "basically",
+              "ru": "в основном, по сути",
+              "example": {
+                "sentence": "___, we need to replace all the pipes.",
+                "answer": "basically"
+              }
+            },
+            {
+              "id": "c:actually",
+              "en": "actually",
+              "ru": "на самом деле",
+              "example": {
+                "sentence": "I thought it was steel, but it's ___ copper.",
+                "answer": "actually"
+              }
+            },
+            {
+              "id": "c:in other words",
+              "en": "in other words",
+              "ru": "другими словами",
+              "example": {
+                "sentence": "The weld failed. ___, we have to start again.",
+                "answer": "in other words"
+              }
+            },
+            {
+              "id": "c:I mean",
+              "en": "I mean",
+              "ru": "то есть, я имею в виду",
+              "example": {
+                "sentence": "We need a smaller one. ___, a 20 mm pipe.",
+                "answer": "I mean"
+              }
+            },
+            {
+              "id": "c:for example",
+              "en": "for example",
+              "ru": "например",
+              "example": {
+                "sentence": "We use many tools, ___ grinders and drills.",
+                "answer": "for example"
+              }
+            },
+            {
+              "id": "c:such as",
+              "en": "such as",
+              "ru": "такие как",
+              "example": {
+                "sentence": "Bring some tools, ___ a hammer and a file.",
+                "answer": "such as"
+              }
+            },
+            {
+              "id": "c:especially",
+              "en": "especially",
+              "ru": "особенно",
+              "example": {
+                "sentence": "Be careful, ___ in the engine room.",
+                "answer": "especially"
+              }
+            },
+            {
+              "id": "c:in fact",
+              "en": "in fact",
+              "ru": "фактически, на деле",
+              "example": {
+                "sentence": "It's not hard. ___, it's quite easy.",
+                "answer": "in fact"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Время и порядок",
+          "words": [
+            {
+              "id": "c:first of all",
+              "en": "first of all",
+              "ru": "прежде всего",
+              "example": {
+                "sentence": "___, check the drawing.",
+                "answer": "first of all"
+              }
+            },
+            {
+              "id": "c:then",
+              "en": "then",
+              "ru": "затем",
+              "example": {
+                "sentence": "Cut the pipe, ___ grind the edge.",
+                "answer": "then"
+              }
+            },
+            {
+              "id": "c:after that",
+              "en": "after that",
+              "ru": "после этого",
+              "example": {
+                "sentence": "We welded the flange. ___, we tested it.",
+                "answer": "after that"
+              }
+            },
+            {
+              "id": "c:meanwhile",
+              "en": "meanwhile",
+              "ru": "тем временем",
+              "example": {
+                "sentence": "I'll cut the pipes. ___, you can mark the holes.",
+                "answer": "meanwhile"
+              }
+            },
+            {
+              "id": "c:eventually",
+              "en": "eventually",
+              "ru": "в конце концов, со временем",
+              "example": {
+                "sentence": "We searched for hours, and ___ we found the leak.",
+                "answer": "eventually"
+              }
+            },
+            {
+              "id": "c:finally",
+              "en": "finally",
+              "ru": "наконец",
+              "example": {
+                "sentence": "___, the job is done!",
+                "answer": "finally"
+              }
+            },
+            {
+              "id": "c:as soon as",
+              "en": "as soon as",
+              "ru": "как только",
+              "example": {
+                "sentence": "Call me ___ you finish.",
+                "answer": "as soon as"
+              }
+            },
+            {
+              "id": "c:so far",
+              "en": "so far",
+              "ru": "пока что, на данный момент",
+              "example": {
+                "sentence": "___, everything is going well.",
+                "answer": "so far"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Частота",
+          "words": [
+            {
+              "id": "c:as usual",
+              "en": "as usual",
+              "ru": "как обычно",
+              "example": {
+                "sentence": "He was late, ___.",
+                "answer": "as usual"
+              }
+            },
+            {
+              "id": "c:usually",
+              "en": "usually",
+              "ru": "обычно",
+              "example": {
+                "sentence": "I ___ start work at six.",
+                "answer": "usually"
+              }
+            },
+            {
+              "id": "c:once in a while",
+              "en": "once in a while",
+              "ru": "время от времени",
+              "example": {
+                "sentence": "We go to the sauna ___.",
+                "answer": "once in a while"
+              }
+            },
+            {
+              "id": "c:hardly ever",
+              "en": "hardly ever",
+              "ru": "почти никогда",
+              "example": {
+                "sentence": "He ___ makes mistakes.",
+                "answer": "hardly ever"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Мнение и итог",
+          "words": [
+            {
+              "id": "c:in my opinion",
+              "en": "in my opinion",
+              "ru": "по моему мнению",
+              "example": {
+                "sentence": "___, this valve is too small.",
+                "answer": "in my opinion"
+              }
+            },
+            {
+              "id": "c:to be honest",
+              "en": "to be honest",
+              "ru": "честно говоря",
+              "example": {
+                "sentence": "___, I don't understand this drawing.",
+                "answer": "to be honest"
+              }
+            },
+            {
+              "id": "c:obviously",
+              "en": "obviously",
+              "ru": "очевидно",
+              "example": {
+                "sentence": "___, we can't weld near the fuel tank.",
+                "answer": "obviously"
+              }
+            },
+            {
+              "id": "c:probably",
+              "en": "probably",
+              "ru": "вероятно",
+              "example": {
+                "sentence": "It will ___ take two days.",
+                "answer": "probably"
+              }
+            },
+            {
+              "id": "c:in general",
+              "en": "in general",
+              "ru": "в целом",
+              "example": {
+                "sentence": "___, the work is going well.",
+                "answer": "in general"
+              }
+            },
+            {
+              "id": "c:in short",
+              "en": "in short",
+              "ru": "короче говоря",
+              "example": {
+                "sentence": "___, we need more time.",
+                "answer": "in short"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Синонимы after и then",
+          "words": [
+            {
+              "id": "c:afterwards",
+              "en": "afterwards",
+              "ru": "потом, после этого",
+              "example": {
+                "sentence": "Let's finish this. We can eat ___.",
+                "answer": "afterwards"
+              }
+            },
+            {
+              "id": "c:later / later on",
+              "en": "later / later on",
+              "ru": "позже",
+              "example": {
+                "sentence": "I'll check it ___.",
+                "answer": "later / later on"
+              }
+            },
+            {
+              "id": "c:next",
+              "en": "next",
+              "ru": "дальше, следующим шагом",
+              "example": {
+                "sentence": "What should I do ___?",
+                "answer": "next"
+              }
+            },
+            {
+              "id": "c:subsequently",
+              "en": "subsequently",
+              "ru": "впоследствии (формально)",
+              "example": {
+                "sentence": "The pipe was tested and ___ approved.",
+                "answer": "subsequently"
+              }
+            },
+            {
+              "id": "c:following",
+              "en": "following",
+              "ru": "после, вслед за",
+              "example": {
+                "sentence": "___ the meeting, we started work.",
+                "answer": "following"
+              }
+            },
+            {
+              "id": "c:once",
+              "en": "once",
+              "ru": "как только, после того как",
+              "example": {
+                "sentence": "___ the pipe is fixed, we can test it.",
+                "answer": "once"
+              }
+            },
+            {
+              "id": "c:after which",
+              "en": "after which",
+              "ru": "после чего",
+              "example": {
+                "sentence": "We tested the system, ___ we went home.",
+                "answer": "after which"
+              }
+            },
+            {
+              "id": "c:by then",
+              "en": "by then",
+              "ru": "к тому времени",
+              "example": {
+                "sentence": "Come at five. I'll be done ___.",
+                "answer": "by then"
+              }
+            },
+            {
+              "id": "c:at that point",
+              "en": "at that point",
+              "ru": "в тот момент, тут",
+              "example": {
+                "sentence": "The pressure dropped, and ___ we stopped the test.",
+                "answer": "at that point"
+              }
+            },
+            {
+              "id": "c:since then",
+              "en": "since then",
+              "ru": "с тех пор",
+              "example": {
+                "sentence": "I moved here in 2022. ___, I've worked at the shipyard.",
+                "answer": "since then"
+              }
+            },
+            {
+              "id": "c:from then on",
+              "en": "from then on",
+              "ru": "с тех пор и дальше",
+              "example": {
+                "sentence": "I got hurt once. ___, I always wear gloves.",
+                "answer": "from then on"
+              }
+            },
+            {
+              "id": "c:in the end",
+              "en": "in the end",
+              "ru": "в итоге",
+              "example": {
+                "sentence": "It was hard, but ___ we did it.",
+                "answer": "in the end"
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "professional",
+      "name": "Профессиональные",
+      "sections": [
+        {
+          "name": "Трубы и фитинги",
+          "words": [
+            {
+              "id": "p:pipe",
+              "en": "pipe",
+              "ru": "труба",
+              "example": {
+                "sentence": "This ___ is too short.",
+                "answer": "pipe"
+              }
+            },
+            {
+              "id": "p:piping / pipework",
+              "en": "piping / pipework",
+              "ru": "трубопровод, трубная разводка"
+            },
+            {
+              "id": "p:pipeline",
+              "en": "pipeline",
+              "ru": "трубопровод (магистраль)"
+            },
+            {
+              "id": "p:elbow / bend",
+              "en": "elbow / bend",
+              "ru": "отвод, колено"
+            },
+            {
+              "id": "p:tee",
+              "en": "tee",
+              "ru": "тройник"
+            },
+            {
+              "id": "p:reducer",
+              "en": "reducer",
+              "ru": "переход (с диаметра на диаметр)"
+            },
+            {
+              "id": "p:flange",
+              "en": "flange",
+              "ru": "фланец",
+              "example": {
+                "sentence": "Tighten the bolts on the ___.",
+                "answer": "flange"
+              }
+            },
+            {
+              "id": "p:coupling",
+              "en": "coupling",
+              "ru": "муфта"
+            },
+            {
+              "id": "p:gasket",
+              "en": "gasket",
+              "ru": "прокладка",
+              "example": {
+                "sentence": "Put a new ___ between the flanges.",
+                "answer": "gasket"
+              }
+            },
+            {
+              "id": "p:bolt / nut / washer",
+              "en": "bolt / nut / washer",
+              "ru": "болт / гайка / шайба"
+            },
+            {
+              "id": "p:diameter",
+              "en": "diameter",
+              "ru": "диаметр"
+            },
+            {
+              "id": "p:wall thickness",
+              "en": "wall thickness",
+              "ru": "толщина стенки"
+            },
+            {
+              "id": "p:stainless steel",
+              "en": "stainless steel",
+              "ru": "нержавеющая сталь"
+            }
+          ]
+        },
+        {
+          "name": "Клапаны",
+          "words": [
+            {
+              "id": "p:valve",
+              "en": "valve",
+              "ru": "клапан, вентиль",
+              "example": {
+                "sentence": "Close the ___ before you cut.",
+                "answer": "valve"
+              }
+            },
+            {
+              "id": "p:ball valve",
+              "en": "ball valve",
+              "ru": "шаровой кран"
+            },
+            {
+              "id": "p:gate valve",
+              "en": "gate valve",
+              "ru": "задвижка"
+            },
+            {
+              "id": "p:check valve / non-return valve",
+              "en": "check valve / non-return valve",
+              "ru": "обратный клапан"
+            },
+            {
+              "id": "p:butterfly valve",
+              "en": "butterfly valve",
+              "ru": "дисковый затвор"
+            },
+            {
+              "id": "p:fire damper",
+              "en": "fire damper",
+              "ru": "противопожарная заслонка"
+            },
+            {
+              "id": "p:leak / to leak",
+              "en": "leak / to leak",
+              "ru": "утечка / протекать",
+              "example": {
+                "sentence": "There is a ___ at this joint.",
+                "answer": "leak"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Вентиляция",
+          "words": [
+            {
+              "id": "p:duct / ductwork",
+              "en": "duct / ductwork",
+              "ru": "воздуховод / система воздуховодов",
+              "example": {
+                "sentence": "The air ___ goes through the bulkhead.",
+                "answer": "duct"
+              }
+            },
+            {
+              "id": "p:fan",
+              "en": "fan",
+              "ru": "вентилятор",
+              "example": {
+                "sentence": "Turn on the ___, it's hot in here.",
+                "answer": "fan"
+              }
+            },
+            {
+              "id": "p:air flow",
+              "en": "air flow",
+              "ru": "поток воздуха"
+            },
+            {
+              "id": "p:grille / diffuser",
+              "en": "grille / diffuser",
+              "ru": "решётка / диффузор"
+            },
+            {
+              "id": "p:insulation",
+              "en": "insulation",
+              "ru": "изоляция"
+            },
+            {
+              "id": "p:penetration",
+              "en": "penetration",
+              "ru": "проход через переборку или палубу"
+            }
+          ]
+        },
+        {
+          "name": "Крепёж и подвески",
+          "words": [
+            {
+              "id": "p:hanger",
+              "en": "hanger",
+              "ru": "подвеска",
+              "example": {
+                "sentence": "Hang the pipe on this ___.",
+                "answer": "hanger"
+              }
+            },
+            {
+              "id": "p:support",
+              "en": "support",
+              "ru": "опора"
+            },
+            {
+              "id": "p:bracket",
+              "en": "bracket",
+              "ru": "кронштейн",
+              "example": {
+                "sentence": "Weld the ___ to the bulkhead.",
+                "answer": "bracket"
+              }
+            },
+            {
+              "id": "p:clamp / pipe clamp",
+              "en": "clamp / pipe clamp",
+              "ru": "хомут",
+              "example": {
+                "sentence": "Fix the pipe with a ___.",
+                "answer": "clamp / pipe clamp"
+              }
+            },
+            {
+              "id": "p:threaded rod",
+              "en": "threaded rod",
+              "ru": "шпилька, резьбовая штанга"
+            },
+            {
+              "id": "p:to fasten / to tighten",
+              "en": "to fasten / to tighten",
+              "ru": "закрепить / затянуть"
+            },
+            {
+              "id": "p:bulkhead",
+              "en": "bulkhead",
+              "ru": "переборка",
+              "example": {
+                "sentence": "The pipe goes through the ___.",
+                "answer": "bulkhead"
+              }
+            },
+            {
+              "id": "p:deck plate",
+              "en": "deck plate",
+              "ru": "палубный настил"
+            },
+            {
+              "id": "p:deckhead",
+              "en": "deckhead",
+              "ru": "потолок помещения на судне"
+            }
+          ]
+        },
+        {
+          "name": "Сварка и монтаж",
+          "words": [
+            {
+              "id": "p:welding / to weld",
+              "en": "welding / to weld",
+              "ru": "сварка / варить"
+            },
+            {
+              "id": "p:weld seam / joint",
+              "en": "weld seam / joint",
+              "ru": "сварной шов / соединение"
+            },
+            {
+              "id": "p:tack weld",
+              "en": "tack weld",
+              "ru": "прихватка",
+              "example": {
+                "sentence": "Make a ___ first, then check it.",
+                "answer": "tack weld"
+              }
+            },
+            {
+              "id": "p:grinder / to grind",
+              "en": "grinder / to grind",
+              "ru": "болгарка / шлифовать"
+            },
+            {
+              "id": "p:to cut",
+              "en": "to cut",
+              "ru": "резать"
+            },
+            {
+              "id": "p:to install / installation",
+              "en": "to install / installation",
+              "ru": "устанавливать / монтаж"
+            },
+            {
+              "id": "p:to align",
+              "en": "to align",
+              "ru": "выравнивать, центровать",
+              "example": {
+                "sentence": "We need to ___ the pipes before welding.",
+                "answer": "align"
+              }
+            },
+            {
+              "id": "p:to measure / measurement",
+              "en": "to measure / measurement",
+              "ru": "измерять / замер"
+            },
+            {
+              "id": "p:pressure test",
+              "en": "pressure test",
+              "ru": "опрессовка",
+              "example": {
+                "sentence": "Tomorrow we have a ___ of the system.",
+                "answer": "pressure test"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Работа и общение",
+          "words": [
+            {
+              "id": "p:drawing",
+              "en": "drawing",
+              "ru": "чертёж"
+            },
+            {
+              "id": "p:foreman / supervisor",
+              "en": "foreman / supervisor",
+              "ru": "мастер / бригадир",
+              "example": {
+                "sentence": "Ask the ___ about the next job.",
+                "answer": "foreman / supervisor"
+              }
+            },
+            {
+              "id": "p:task / job",
+              "en": "task / job",
+              "ru": "задание, работа"
+            },
+            {
+              "id": "p:tool / toolbox",
+              "en": "tool / toolbox",
+              "ru": "инструмент / ящик для инструментов"
+            },
+            {
+              "id": "p:safety / PPE",
+              "en": "safety / PPE",
+              "ru": "безопасность / средства защиты"
+            },
+            {
+              "id": "p:to be finished / done",
+              "en": "to be finished / done",
+              "ru": "быть готовым, закончено"
+            }
+          ]
+        },
+        {
+          "name": "Инструменты",
+          "words": [
+            {
+              "id": "p:wrench / spanner",
+              "en": "wrench / spanner",
+              "ru": "гаечный ключ",
+              "example": {
+                "sentence": "Give me a 17 mm ___.",
+                "answer": "wrench / spanner"
+              }
+            },
+            {
+              "id": "p:adjustable wrench",
+              "en": "adjustable wrench",
+              "ru": "разводной ключ"
+            },
+            {
+              "id": "p:pipe wrench",
+              "en": "pipe wrench",
+              "ru": "трубный ключ"
+            },
+            {
+              "id": "p:socket set",
+              "en": "socket set",
+              "ru": "набор головок"
+            },
+            {
+              "id": "p:screwdriver",
+              "en": "screwdriver",
+              "ru": "отвёртка"
+            },
+            {
+              "id": "p:drill / to drill",
+              "en": "drill / to drill",
+              "ru": "дрель / сверлить"
+            },
+            {
+              "id": "p:drill bit",
+              "en": "drill bit",
+              "ru": "сверло",
+              "example": {
+                "sentence": "I need a 10 mm ___.",
+                "answer": "drill bit"
+              }
+            },
+            {
+              "id": "p:hammer",
+              "en": "hammer",
+              "ru": "молоток"
+            },
+            {
+              "id": "p:tape measure",
+              "en": "tape measure",
+              "ru": "рулетка",
+              "example": {
+                "sentence": "Measure the length with a ___.",
+                "answer": "tape measure"
+              }
+            },
+            {
+              "id": "p:spirit level",
+              "en": "spirit level",
+              "ru": "уровень",
+              "example": {
+                "sentence": "Check that it's straight with a ___.",
+                "answer": "spirit level"
+              }
+            },
+            {
+              "id": "p:marker",
+              "en": "marker",
+              "ru": "маркер"
+            },
+            {
+              "id": "p:file",
+              "en": "file",
+              "ru": "напильник"
+            },
+            {
+              "id": "p:pipe cutter",
+              "en": "pipe cutter",
+              "ru": "труборез"
+            },
+            {
+              "id": "p:pipe bender",
+              "en": "pipe bender",
+              "ru": "трубогиб"
+            },
+            {
+              "id": "p:hacksaw",
+              "en": "hacksaw",
+              "ru": "ножовка по металлу",
+              "example": {
+                "sentence": "Cut the rod with a ___.",
+                "answer": "hacksaw"
+              }
+            },
+            {
+              "id": "p:cutting disc / grinding disc",
+              "en": "cutting disc / grinding disc",
+              "ru": "отрезной / шлифовальный диск"
+            },
+            {
+              "id": "p:torch / flashlight",
+              "en": "torch / flashlight",
+              "ru": "фонарик"
+            },
+            {
+              "id": "p:ladder / scaffolding",
+              "en": "ladder / scaffolding",
+              "ru": "лестница / леса"
+            },
+            {
+              "id": "p:extension cord",
+              "en": "extension cord",
+              "ru": "удлинитель"
+            },
+            {
+              "id": "p:vice",
+              "en": "vice",
+              "ru": "тиски"
+            }
+          ]
+        },
+        {
+          "name": "Материалы и детали",
+          "words": [
+            {
+              "id": "p:sheet metal",
+              "en": "sheet metal",
+              "ru": "листовой металл"
+            },
+            {
+              "id": "p:carbon steel",
+              "en": "carbon steel",
+              "ru": "углеродистая сталь"
+            },
+            {
+              "id": "p:copper",
+              "en": "copper",
+              "ru": "медь"
+            },
+            {
+              "id": "p:aluminium",
+              "en": "aluminium",
+              "ru": "алюминий"
+            },
+            {
+              "id": "p:plastic pipe",
+              "en": "plastic pipe",
+              "ru": "пластиковая труба"
+            },
+            {
+              "id": "p:hose",
+              "en": "hose",
+              "ru": "шланг"
+            },
+            {
+              "id": "p:sealant",
+              "en": "sealant",
+              "ru": "герметик",
+              "example": {
+                "sentence": "Put some ___ on the joint.",
+                "answer": "sealant"
+              }
+            },
+            {
+              "id": "p:nipple",
+              "en": "nipple",
+              "ru": "ниппель, резьбовой переходник"
+            },
+            {
+              "id": "p:screw",
+              "en": "screw",
+              "ru": "винт, шуруп"
+            },
+            {
+              "id": "p:rivet",
+              "en": "rivet",
+              "ru": "заклёпка"
+            },
+            {
+              "id": "p:spare part",
+              "en": "spare part",
+              "ru": "запчасть",
+              "example": {
+                "sentence": "We are waiting for a ___.",
+                "answer": "spare part"
+              }
+            },
+            {
+              "id": "p:fitting",
+              "en": "fitting",
+              "ru": "фитинг, соединительная деталь"
+            },
+            {
+              "id": "p:end cap / plug",
+              "en": "end cap / plug",
+              "ru": "заглушка",
+              "example": {
+                "sentence": "Close the open end with a ___.",
+                "answer": "end cap / plug"
+              }
+            },
+            {
+              "id": "p:sleeve",
+              "en": "sleeve",
+              "ru": "гильза, втулка"
+            },
+            {
+              "id": "p:bushing",
+              "en": "bushing",
+              "ru": "втулка, переходная муфта"
+            }
+          ]
+        },
+        {
+          "name": "Сварка подробнее",
+          "words": [
+            {
+              "id": "p:welder",
+              "en": "welder",
+              "ru": "сварщик"
+            },
+            {
+              "id": "p:welding machine",
+              "en": "welding machine",
+              "ru": "сварочный аппарат"
+            },
+            {
+              "id": "p:electrode / welding rod",
+              "en": "electrode / welding rod",
+              "ru": "электрод"
+            },
+            {
+              "id": "p:filler wire",
+              "en": "filler wire",
+              "ru": "сварочная проволока"
+            },
+            {
+              "id": "p:shielding gas",
+              "en": "shielding gas",
+              "ru": "защитный газ"
+            },
+            {
+              "id": "p:welding mask / helmet",
+              "en": "welding mask / helmet",
+              "ru": "сварочная маска"
+            },
+            {
+              "id": "p:welding gloves",
+              "en": "welding gloves",
+              "ru": "сварочные перчатки"
+            },
+            {
+              "id": "p:spatter",
+              "en": "spatter",
+              "ru": "брызги металла"
+            },
+            {
+              "id": "p:slag",
+              "en": "slag",
+              "ru": "шлак"
+            },
+            {
+              "id": "p:root pass",
+              "en": "root pass",
+              "ru": "корневой проход"
+            },
+            {
+              "id": "p:bevel / to bevel",
+              "en": "bevel / to bevel",
+              "ru": "фаска / снять фаску"
+            },
+            {
+              "id": "p:gap",
+              "en": "gap",
+              "ru": "зазор",
+              "example": {
+                "sentence": "Leave a 2 mm ___ between the pipes.",
+                "answer": "gap"
+              }
+            },
+            {
+              "id": "p:porosity",
+              "en": "porosity",
+              "ru": "пористость шва"
+            },
+            {
+              "id": "p:crack",
+              "en": "crack",
+              "ru": "трещина"
+            },
+            {
+              "id": "p:hot work permit",
+              "en": "hot work permit",
+              "ru": "допуск на огневые работы",
+              "example": {
+                "sentence": "You need a ___ before welding.",
+                "answer": "hot work permit"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Чертежи и размеры",
+          "words": [
+            {
+              "id": "p:isometric drawing",
+              "en": "isometric drawing",
+              "ru": "изометрический чертёж"
+            },
+            {
+              "id": "p:layout",
+              "en": "layout",
+              "ru": "схема расположения"
+            },
+            {
+              "id": "p:dimension",
+              "en": "dimension",
+              "ru": "размер"
+            },
+            {
+              "id": "p:length / width / height",
+              "en": "length / width / height",
+              "ru": "длина / ширина / высота"
+            },
+            {
+              "id": "p:tolerance",
+              "en": "tolerance",
+              "ru": "допуск (по размеру)",
+              "example": {
+                "sentence": "The ___ is plus or minus 2 mm.",
+                "answer": "tolerance"
+              }
+            },
+            {
+              "id": "p:elevation",
+              "en": "elevation",
+              "ru": "высотная отметка"
+            },
+            {
+              "id": "p:centre line",
+              "en": "centre line",
+              "ru": "осевая линия"
+            },
+            {
+              "id": "p:revision",
+              "en": "revision",
+              "ru": "ревизия, версия чертежа"
+            },
+            {
+              "id": "p:spool",
+              "en": "spool",
+              "ru": "шпуль, готовая секция трубы"
+            },
+            {
+              "id": "p:frame number",
+              "en": "frame number",
+              "ru": "номер шпангоута"
+            },
+            {
+              "id": "p:draught / draft",
+              "en": "draught / draft",
+              "ru": "осадка"
+            },
+            {
+              "id": "p:waterline",
+              "en": "waterline",
+              "ru": "ватерлиния"
+            },
+            {
+              "id": "p:engine room",
+              "en": "engine room",
+              "ru": "машинное отделение",
+              "example": {
+                "sentence": "The main engine is in the ___.",
+                "answer": "engine room"
+              }
+            },
+            {
+              "id": "p:cabin",
+              "en": "cabin",
+              "ru": "каюта"
+            },
+            {
+              "id": "p:tank",
+              "en": "tank",
+              "ru": "цистерна, танк"
+            }
+          ]
+        },
+        {
+          "name": "Безопасность",
+          "words": [
+            {
+              "id": "p:hard hat",
+              "en": "hard hat",
+              "ru": "каска"
+            },
+            {
+              "id": "p:safety glasses",
+              "en": "safety glasses",
+              "ru": "защитные очки"
+            },
+            {
+              "id": "p:ear protection",
+              "en": "ear protection",
+              "ru": "защита слуха"
+            },
+            {
+              "id": "p:safety shoes",
+              "en": "safety shoes",
+              "ru": "защитная обувь"
+            },
+            {
+              "id": "p:harness",
+              "en": "harness",
+              "ru": "страховочная привязь",
+              "example": {
+                "sentence": "Wear a ___ when you work up high.",
+                "answer": "harness"
+              }
+            },
+            {
+              "id": "p:fire extinguisher",
+              "en": "fire extinguisher",
+              "ru": "огнетушитель",
+              "example": {
+                "sentence": "Keep a ___ near the welding area.",
+                "answer": "fire extinguisher"
+              }
+            },
+            {
+              "id": "p:fire watch",
+              "en": "fire watch",
+              "ru": "пожарный наблюдатель"
+            },
+            {
+              "id": "p:confined space",
+              "en": "confined space",
+              "ru": "замкнутое пространство",
+              "example": {
+                "sentence": "Never work alone in a ___.",
+                "answer": "confined space"
+              }
+            },
+            {
+              "id": "p:ventilation fan",
+              "en": "ventilation fan",
+              "ru": "вентилятор для проветривания"
+            },
+            {
+              "id": "p:emergency exit",
+              "en": "emergency exit",
+              "ru": "аварийный выход"
+            },
+            {
+              "id": "p:first aid",
+              "en": "first aid",
+              "ru": "первая помощь"
+            },
+            {
+              "id": "p:injury",
+              "en": "injury",
+              "ru": "травма"
+            },
+            {
+              "id": "p:hazard / risk",
+              "en": "hazard / risk",
+              "ru": "опасность / риск"
+            },
+            {
+              "id": "p:lockout / tagout",
+              "en": "lockout / tagout",
+              "ru": "блокировка и маркировка оборудования"
+            },
+            {
+              "id": "p:be careful / watch out",
+              "en": "be careful / watch out",
+              "ru": "осторожно"
+            }
+          ]
+        },
+        {
+          "name": "Рабочие глаголы",
+          "words": [
+            {
+              "id": "p:to assemble / to dismantle",
+              "en": "to assemble / to dismantle",
+              "ru": "собирать / разбирать"
+            },
+            {
+              "id": "p:to replace",
+              "en": "to replace",
+              "ru": "заменить",
+              "example": {
+                "sentence": "We must ___ this gasket.",
+                "answer": "replace"
+              }
+            },
+            {
+              "id": "p:to adjust",
+              "en": "to adjust",
+              "ru": "отрегулировать, подогнать"
+            },
+            {
+              "id": "p:to check / to inspect",
+              "en": "to check / to inspect",
+              "ru": "проверить / осмотреть",
+              "example": {
+                "sentence": "Please ___ the welds.",
+                "answer": "check / inspect"
+              }
+            },
+            {
+              "id": "p:to fix / to repair",
+              "en": "to fix / to repair",
+              "ru": "починить",
+              "example": {
+                "sentence": "Can you ___ this leak?",
+                "answer": "fix / repair"
+              }
+            },
+            {
+              "id": "p:to connect / to disconnect",
+              "en": "to connect / to disconnect",
+              "ru": "подключить / отсоединить"
+            },
+            {
+              "id": "p:to lift / to lower",
+              "en": "to lift / to lower",
+              "ru": "поднять / опустить"
+            },
+            {
+              "id": "p:to mark",
+              "en": "to mark",
+              "ru": "разметить"
+            },
+            {
+              "id": "p:to fit",
+              "en": "to fit",
+              "ru": "подходить по размеру"
+            },
+            {
+              "id": "p:to remove",
+              "en": "to remove",
+              "ru": "снять, убрать",
+              "example": {
+                "sentence": "___ the old pipe first.",
+                "answer": "remove"
+              }
+            }
+          ]
+        },
+        {
+          "name": "Рабочие фразы",
+          "words": [
+            {
+              "id": "p:Where should I install this?",
+              "en": "Where should I install this?",
+              "ru": "Куда это ставить?"
+            },
+            {
+              "id": "p:It doesn't fit.",
+              "en": "It doesn't fit.",
+              "ru": "Не подходит."
+            },
+            {
+              "id": "p:The pipe is too short / too long.",
+              "en": "The pipe is too short / too long.",
+              "ru": "Труба коротковата / длинновата."
+            },
+            {
+              "id": "p:I need a bigger / smaller size.",
+              "en": "I need a bigger / smaller size.",
+              "ru": "Мне нужен размер больше / меньше."
+            },
+            {
+              "id": "p:Can you show me on the drawing?",
+              "en": "Can you show me on the drawing?",
+              "ru": "Можете показать на чертеже?"
+            },
+            {
+              "id": "p:Which drawing is this?",
+              "en": "Which drawing is this?",
+              "ru": "Это какой чертёж?"
+            },
+            {
+              "id": "p:It's missing.",
+              "en": "It's missing.",
+              "ru": "Этого не хватает."
+            },
+            {
+              "id": "p:I'm done with this part.",
+              "en": "I'm done with this part.",
+              "ru": "Я закончил эту часть."
+            },
+            {
+              "id": "p:What's next?",
+              "en": "What's next?",
+              "ru": "Что дальше?"
+            },
+            {
+              "id": "p:Could you help me hold this?",
+              "en": "Could you help me hold this?",
+              "ru": "Помогите подержать, пожалуйста."
+            }
+          ]
+        },
+        {
+          "name": "Шестигранники и резьба",
+          "words": [
+            {
+              "id": "p:hex key / Allen key",
+              "en": "hex key / Allen key",
+              "ru": "шестигранник (ключ-шестигранник)",
+              "example": {
+                "sentence": "I need a 6 mm ___.",
+                "answer": "hex key / allen key"
+              }
+            },
+            {
+              "id": "p:hex key set",
+              "en": "hex key set",
+              "ru": "набор шестигранников"
+            },
+            {
+              "id": "p:hex bolt / hex nut",
+              "en": "hex bolt / hex nut",
+              "ru": "болт / гайка с шестигранной головкой"
+            },
+            {
+              "id": "p:thread",
+              "en": "thread",
+              "ru": "резьба"
+            },
+            {
+              "id": "p:internal thread / external thread",
+              "en": "internal thread / external thread",
+              "ru": "внутренняя / наружная резьба"
+            },
+            {
+              "id": "p:to thread / to cut a thread",
+              "en": "to thread / to cut a thread",
+              "ru": "нарезать резьбу"
+            },
+            {
+              "id": "p:tap",
+              "en": "tap",
+              "ru": "метчик (для внутренней резьбы)",
+              "example": {
+                "sentence": "Use a ___ to cut the inner thread.",
+                "answer": "tap"
+              }
+            },
+            {
+              "id": "p:tap wrench",
+              "en": "tap wrench",
+              "ru": "вороток для метчика"
+            },
+            {
+              "id": "p:die",
+              "en": "die",
+              "ru": "плашка (для наружной резьбы)",
+              "example": {
+                "sentence": "Use a ___ to cut the outer thread.",
+                "answer": "die"
+              }
+            },
+            {
+              "id": "p:die stock / die holder",
+              "en": "die stock / die holder",
+              "ru": "плашкодержатель"
+            },
+            {
+              "id": "p:pipe threader / threading machine",
+              "en": "pipe threader / threading machine",
+              "ru": "резьбонарезной станок для труб"
+            },
+            {
+              "id": "p:thread gauge / pitch gauge",
+              "en": "thread gauge / pitch gauge",
+              "ru": "резьбомер"
+            },
+            {
+              "id": "p:thread pitch",
+              "en": "thread pitch",
+              "ru": "шаг резьбы"
+            },
+            {
+              "id": "p:cutting oil",
+              "en": "cutting oil",
+              "ru": "смазочно-охлаждающее масло для резьбы"
+            },
+            {
+              "id": "p:thread sealant / PTFE tape",
+              "en": "thread sealant / PTFE tape",
+              "ru": "резьбовой герметик / фум-лента"
+            },
+            {
+              "id": "p:centre punch / center punch",
+              "en": "centre punch / center punch",
+              "ru": "кернер",
+              "example": {
+                "sentence": "Mark the hole with a ___ before drilling.",
+                "answer": "centre punch / center punch"
+              }
+            },
+            {
+              "id": "p:to punch / to mark the hole",
+              "en": "to punch / to mark the hole",
+              "ru": "накернить, наметить отверстие"
+            },
+            {
+              "id": "p:automatic centre punch",
+              "en": "automatic centre punch",
+              "ru": "автоматический кернер"
+            },
+            {
+              "id": "p:scriber",
+              "en": "scriber",
+              "ru": "чертилка"
+            }
+          ]
+        },
+        {
+          "name": "Кабельные трассы",
+          "words": [
+            {
+              "id": "p:cable tray",
+              "en": "cable tray",
+              "ru": "кабельный лоток",
+              "example": {
+                "sentence": "Fix the cables to the ___.",
+                "answer": "cable tray"
+              }
+            },
+            {
+              "id": "p:cable ladder",
+              "en": "cable ladder",
+              "ru": "кабельная лестница (лоток-лестница)"
+            },
+            {
+              "id": "p:cable route / cableway",
+              "en": "cable route / cableway",
+              "ru": "кабельная трасса"
+            },
+            {
+              "id": "p:cable",
+              "en": "cable",
+              "ru": "кабель"
+            },
+            {
+              "id": "p:cable tie",
+              "en": "cable tie",
+              "ru": "кабельная стяжка",
+              "example": {
+                "sentence": "Tie the cables together with a ___.",
+                "answer": "cable tie"
+              }
+            },
+            {
+              "id": "p:cable gland",
+              "en": "cable gland",
+              "ru": "кабельный ввод"
+            },
+            {
+              "id": "p:junction box",
+              "en": "junction box",
+              "ru": "распределительная коробка"
+            },
+            {
+              "id": "p:conduit",
+              "en": "conduit",
+              "ru": "защитная труба для кабеля"
+            },
+            {
+              "id": "p:switchboard",
+              "en": "switchboard",
+              "ru": "главный распределительный щит"
+            },
+            {
+              "id": "p:electrical panel / cabinet",
+              "en": "electrical panel / cabinet",
+              "ru": "электрощит / шкаф"
+            }
+          ]
+        },
+        {
+          "name": "Машинное отделение",
+          "words": [
+            {
+              "id": "p:main engine",
+              "en": "main engine",
+              "ru": "главный двигатель",
+              "example": {
+                "sentence": "The ___ drives the propeller.",
+                "answer": "main engine"
+              }
+            },
+            {
+              "id": "p:auxiliary engine",
+              "en": "auxiliary engine",
+              "ru": "вспомогательный двигатель"
+            },
+            {
+              "id": "p:gearbox / reduction gear",
+              "en": "gearbox / reduction gear",
+              "ru": "коробка передач / редуктор",
+              "example": {
+                "sentence": "The ___ is between the engine and the shaft.",
+                "answer": "gearbox / reduction gear"
+              }
+            },
+            {
+              "id": "p:generator / genset",
+              "en": "generator / genset",
+              "ru": "генератор / дизель-генератор",
+              "example": {
+                "sentence": "The ___ makes electricity.",
+                "answer": "generator / genset"
+              }
+            },
+            {
+              "id": "p:turbine",
+              "en": "turbine",
+              "ru": "турбина"
+            },
+            {
+              "id": "p:gas turbine / steam turbine",
+              "en": "gas turbine / steam turbine",
+              "ru": "газовая / паровая турбина"
+            },
+            {
+              "id": "p:shaft / propeller shaft",
+              "en": "shaft / propeller shaft",
+              "ru": "вал / гребной вал"
+            },
+            {
+              "id": "p:shaft line",
+              "en": "shaft line",
+              "ru": "валопровод"
+            },
+            {
+              "id": "p:propeller",
+              "en": "propeller",
+              "ru": "гребной винт"
+            },
+            {
+              "id": "p:thruster / bow thruster",
+              "en": "thruster / bow thruster",
+              "ru": "подруливающее устройство / носовое подруливающее"
+            },
+            {
+              "id": "p:pump",
+              "en": "pump",
+              "ru": "насос",
+              "example": {
+                "sentence": "The ___ moves the water.",
+                "answer": "pump"
+              }
+            },
+            {
+              "id": "p:bilge pump",
+              "en": "bilge pump",
+              "ru": "осушительный (трюмный) насос",
+              "example": {
+                "sentence": "The ___ removes water from the bottom of the ship.",
+                "answer": "bilge pump"
+              }
+            },
+            {
+              "id": "p:fuel pump / oil pump",
+              "en": "fuel pump / oil pump",
+              "ru": "топливный / масляный насос"
+            },
+            {
+              "id": "p:cooling water pump",
+              "en": "cooling water pump",
+              "ru": "насос охлаждающей воды"
+            },
+            {
+              "id": "p:heat exchanger",
+              "en": "heat exchanger",
+              "ru": "теплообменник"
+            },
+            {
+              "id": "p:cooler",
+              "en": "cooler",
+              "ru": "охладитель"
+            },
+            {
+              "id": "p:boiler",
+              "en": "boiler",
+              "ru": "котёл"
+            },
+            {
+              "id": "p:compressor",
+              "en": "compressor",
+              "ru": "компрессор"
+            },
+            {
+              "id": "p:separator / purifier",
+              "en": "separator / purifier",
+              "ru": "сепаратор"
+            },
+            {
+              "id": "p:filter",
+              "en": "filter",
+              "ru": "фильтр"
+            },
+            {
+              "id": "p:exhaust pipe / exhaust gas",
+              "en": "exhaust pipe / exhaust gas",
+              "ru": "выхлопная труба / выхлопные газы"
+            },
+            {
+              "id": "p:silencer / muffler",
+              "en": "silencer / muffler",
+              "ru": "глушитель"
+            },
+            {
+              "id": "p:fuel tank / day tank",
+              "en": "fuel tank / day tank",
+              "ru": "топливная цистерна / расходная цистерна"
+            },
+            {
+              "id": "p:lube oil",
+              "en": "lube oil",
+              "ru": "смазочное масло"
+            },
+            {
+              "id": "p:fresh water generator",
+              "en": "fresh water generator",
+              "ru": "опреснительная установка"
+            },
+            {
+              "id": "p:steering gear",
+              "en": "steering gear",
+              "ru": "рулевая машина"
+            },
+            {
+              "id": "p:control room",
+              "en": "control room",
+              "ru": "пост управления (ЦПУ)"
+            },
+            {
+              "id": "p:foundation / seating",
+              "en": "foundation / seating",
+              "ru": "фундамент под оборудование"
+            }
+          ]
+        },
+        {
+          "name": "Части корабля",
+          "words": [
+            {
+              "id": "p:hull",
+              "en": "hull",
+              "ru": "корпус",
+              "example": {
+                "sentence": "The ___ is the main body of the ship.",
+                "answer": "hull"
+              }
+            },
+            {
+              "id": "p:bow",
+              "en": "bow",
+              "ru": "нос",
+              "example": {
+                "sentence": "The front of the ship is the ___.",
+                "answer": "bow"
+              }
+            },
+            {
+              "id": "p:stern",
+              "en": "stern",
+              "ru": "корма",
+              "example": {
+                "sentence": "The back of the ship is the ___.",
+                "answer": "stern"
+              }
+            },
+            {
+              "id": "p:starboard",
+              "en": "starboard",
+              "ru": "правый борт",
+              "example": {
+                "sentence": "The right side of the ship is ___.",
+                "answer": "starboard"
+              }
+            },
+            {
+              "id": "p:port / port side",
+              "en": "port / port side",
+              "ru": "левый борт",
+              "example": {
+                "sentence": "The left side of the ship is ___.",
+                "answer": "port / port side"
+              }
+            },
+            {
+              "id": "p:forward / aft",
+              "en": "forward / aft",
+              "ru": "в нос / в корму"
+            },
+            {
+              "id": "p:midship",
+              "en": "midship",
+              "ru": "середина судна"
+            },
+            {
+              "id": "p:keel",
+              "en": "keel",
+              "ru": "киль"
+            },
+            {
+              "id": "p:bottom / double bottom",
+              "en": "bottom / double bottom",
+              "ru": "днище / двойное дно"
+            },
+            {
+              "id": "p:side / shell plating",
+              "en": "side / shell plating",
+              "ru": "борт / наружная обшивка"
+            },
+            {
+              "id": "p:deck / main deck",
+              "en": "deck / main deck",
+              "ru": "палуба / главная палуба"
+            },
+            {
+              "id": "p:superstructure",
+              "en": "superstructure",
+              "ru": "надстройка"
+            },
+            {
+              "id": "p:bridge / wheelhouse",
+              "en": "bridge / wheelhouse",
+              "ru": "мостик / рулевая рубка",
+              "example": {
+                "sentence": "The captain is on the ___.",
+                "answer": "bridge / wheelhouse"
+              }
+            },
+            {
+              "id": "p:mast",
+              "en": "mast",
+              "ru": "мачта",
+              "example": {
+                "sentence": "The radar is on the ___.",
+                "answer": "mast"
+              }
+            },
+            {
+              "id": "p:funnel",
+              "en": "funnel",
+              "ru": "дымовая труба"
+            },
+            {
+              "id": "p:rudder",
+              "en": "rudder",
+              "ru": "руль",
+              "example": {
+                "sentence": "The ___ turns the ship.",
+                "answer": "rudder"
+              }
+            },
+            {
+              "id": "p:anchor",
+              "en": "anchor",
+              "ru": "якорь"
+            },
+            {
+              "id": "p:hatch",
+              "en": "hatch",
+              "ru": "люк"
+            },
+            {
+              "id": "p:watertight door",
+              "en": "watertight door",
+              "ru": "водонепроницаемая дверь"
+            },
+            {
+              "id": "p:compartment",
+              "en": "compartment",
+              "ru": "отсек"
+            },
+            {
+              "id": "p:hold / cargo hold",
+              "en": "hold / cargo hold",
+              "ru": "трюм"
+            },
+            {
+              "id": "p:accommodation",
+              "en": "accommodation",
+              "ru": "жилые помещения"
+            },
+            {
+              "id": "p:galley",
+              "en": "galley",
+              "ru": "камбуз (кухня)"
+            },
+            {
+              "id": "p:railing / handrail",
+              "en": "railing / handrail",
+              "ru": "леер / поручень"
+            },
+            {
+              "id": "p:companionway / gangway",
+              "en": "companionway / gangway",
+              "ru": "трап между палубами / сходня"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "get",
+      "name": "Глагол GET",
+      "sections": [
+        {
+          "name": "GET + предлог (фразовые глаголы)",
+          "words": [
+            {
+              "id": "g:get up",
+              "en": "get up",
+              "ru": "вставать",
+              "example": {
+                "sentence": "I ___ at 5:20 every day.",
+                "answer": "get up"
+              }
+            },
+            {
+              "id": "g:get down",
+              "en": "get down",
+              "ru": "спускаться, слезать"
+            },
+            {
+              "id": "g:get in",
+              "en": "get in",
+              "ru": "садиться (в машину), входить"
+            },
+            {
+              "id": "g:get out",
+              "en": "get out",
+              "ru": "выходить, выбираться"
+            },
+            {
+              "id": "g:get on",
+              "en": "get on",
+              "ru": "садиться (в автобус, поезд)",
+              "example": {
+                "sentence": "We ___ the bus at the station.",
+                "answer": "get on"
+              }
+            },
+            {
+              "id": "g:get off",
+              "en": "get off",
+              "ru": "выходить (из автобуса, поезда)",
+              "example": {
+                "sentence": "___ the bus at the next stop.",
+                "answer": "get off"
+              }
+            },
+            {
+              "id": "g:get back",
+              "en": "get back",
+              "ru": "возвращаться"
+            },
+            {
+              "id": "g:get away",
+              "en": "get away",
+              "ru": "уезжать, сбегать"
+            },
+            {
+              "id": "g:get along",
+              "en": "get along",
+              "ru": "ладить",
+              "example": {
+                "sentence": "I ___ well with my team.",
+                "answer": "get along"
+              }
+            },
+            {
+              "id": "g:get over",
+              "en": "get over",
+              "ru": "преодолеть, оправиться от",
+              "example": {
+                "sentence": "It took him a month to ___ the flu.",
+                "answer": "get over"
+              }
+            },
+            {
+              "id": "g:get through",
+              "en": "get through",
+              "ru": "справиться, пройти через"
+            },
+            {
+              "id": "g:get across",
+              "en": "get across",
+              "ru": "донести мысль, объяснить"
+            },
+            {
+              "id": "g:get around",
+              "en": "get around",
+              "ru": "передвигаться, обойти (проблему)"
+            },
+            {
+              "id": "g:get together",
+              "en": "get together",
+              "ru": "собираться вместе"
+            },
+            {
+              "id": "g:get by",
+              "en": "get by",
+              "ru": "обходиться, сводить концы с концами",
+              "example": {
+                "sentence": "I can ___ with my English at work.",
+                "answer": "get by"
+              }
+            },
+            {
+              "id": "g:get ahead",
+              "en": "get ahead",
+              "ru": "добиться успеха, продвинуться"
+            },
+            {
+              "id": "g:get away with",
+              "en": "get away with",
+              "ru": "сойти с рук, избежать наказания",
+              "example": {
+                "sentence": "You won't ___ this!",
+                "answer": "get away with"
+              }
+            },
+            {
+              "id": "g:get out of",
+              "en": "get out of",
+              "ru": "отвертеться от, увильнуть"
+            }
+          ]
+        },
+        {
+          "name": "GET + прилагательное",
+          "words": [
+            {
+              "id": "g:get tired",
+              "en": "get tired",
+              "ru": "уставать",
+              "example": {
+                "sentence": "I ___ after a long shift.",
+                "answer": "get tired"
+              }
+            },
+            {
+              "id": "g:get angry",
+              "en": "get angry",
+              "ru": "злиться"
+            },
+            {
+              "id": "g:get nervous",
+              "en": "get nervous",
+              "ru": "нервничать"
+            },
+            {
+              "id": "g:get cold",
+              "en": "get cold",
+              "ru": "замерзать"
+            },
+            {
+              "id": "g:get warm",
+              "en": "get warm",
+              "ru": "согреваться"
+            },
+            {
+              "id": "g:get hot",
+              "en": "get hot",
+              "ru": "становиться жарко"
+            },
+            {
+              "id": "g:get dark",
+              "en": "get dark",
+              "ru": "темнеть",
+              "example": {
+                "sentence": "In winter it starts to ___ at four.",
+                "answer": "get dark"
+              }
+            },
+            {
+              "id": "g:get light",
+              "en": "get light",
+              "ru": "светать"
+            },
+            {
+              "id": "g:get better",
+              "en": "get better",
+              "ru": "становиться лучше",
+              "example": {
+                "sentence": "Your English will ___ every day.",
+                "answer": "get better"
+              }
+            },
+            {
+              "id": "g:get worse",
+              "en": "get worse",
+              "ru": "становиться хуже"
+            },
+            {
+              "id": "g:get older",
+              "en": "get older",
+              "ru": "стареть"
+            },
+            {
+              "id": "g:get ready",
+              "en": "get ready",
+              "ru": "готовиться, собираться",
+              "example": {
+                "sentence": "___, we leave in five minutes.",
+                "answer": "get ready"
+              }
+            },
+            {
+              "id": "g:get dressed",
+              "en": "get dressed",
+              "ru": "одеваться"
+            },
+            {
+              "id": "g:get lost",
+              "en": "get lost",
+              "ru": "заблудиться",
+              "example": {
+                "sentence": "Take a map so you don't ___.",
+                "answer": "get lost"
+              }
+            },
+            {
+              "id": "g:get sick",
+              "en": "get sick",
+              "ru": "заболеть"
+            },
+            {
+              "id": "g:get wet",
+              "en": "get wet",
+              "ru": "промокнуть",
+              "example": {
+                "sentence": "Take an umbrella or you'll ___.",
+                "answer": "get wet"
+              }
+            },
+            {
+              "id": "g:get dry",
+              "en": "get dry",
+              "ru": "высохнуть"
+            },
+            {
+              "id": "g:get busy",
+              "en": "get busy",
+              "ru": "заняться делом"
+            }
+          ]
+        },
+        {
+          "name": "GET + существительное",
+          "words": [
+            {
+              "id": "g:get a job",
+              "en": "get a job",
+              "ru": "устроиться на работу",
+              "example": {
+                "sentence": "He wants to ___ at the shipyard.",
+                "answer": "get a job"
+              }
+            },
+            {
+              "id": "g:get a message",
+              "en": "get a message",
+              "ru": "получить сообщение"
+            },
+            {
+              "id": "g:get a ticket",
+              "en": "get a ticket",
+              "ru": "купить билет, получить штраф"
+            },
+            {
+              "id": "g:get a present",
+              "en": "get a present",
+              "ru": "получить подарок"
+            },
+            {
+              "id": "g:get a chance",
+              "en": "get a chance",
+              "ru": "получить шанс"
+            },
+            {
+              "id": "g:get permission",
+              "en": "get permission",
+              "ru": "получить разрешение",
+              "example": {
+                "sentence": "You need to ___ to enter this area.",
+                "answer": "get permission"
+              }
+            },
+            {
+              "id": "g:get information",
+              "en": "get information",
+              "ru": "получить информацию"
+            },
+            {
+              "id": "g:get a passport",
+              "en": "get a passport",
+              "ru": "получить паспорт"
+            },
+            {
+              "id": "g:get a salary",
+              "en": "get a salary",
+              "ru": "получать зарплату"
+            },
+            {
+              "id": "g:get a phone call",
+              "en": "get a phone call",
+              "ru": "получить звонок"
+            }
+          ]
+        },
+        {
+          "name": "GET + место",
+          "words": [
+            {
+              "id": "g:get to work",
+              "en": "get to work",
+              "ru": "добраться до работы",
+              "example": {
+                "sentence": "How do you ___? By bike.",
+                "answer": "get to work"
+              }
+            },
+            {
+              "id": "g:get to school",
+              "en": "get to school",
+              "ru": "добраться до школы"
+            },
+            {
+              "id": "g:get to the station",
+              "en": "get to the station",
+              "ru": "добраться до станции"
+            },
+            {
+              "id": "g:get home",
+              "en": "get home",
+              "ru": "добраться домой",
+              "example": {
+                "sentence": "I usually ___ at about six.",
+                "answer": "get home"
+              }
+            },
+            {
+              "id": "g:get to know",
+              "en": "get to know",
+              "ru": "познакомиться, узнать поближе",
+              "example": {
+                "sentence": "I want to ___ my new colleagues.",
+                "answer": "get to know"
+              }
+            },
+            {
+              "id": "g:get to do something",
+              "en": "get to do something",
+              "ru": "получить возможность что-то сделать"
+            }
+          ]
+        },
+        {
+          "name": "GET + состояние",
+          "words": [
+            {
+              "id": "g:get married",
+              "en": "get married",
+              "ru": "пожениться",
+              "example": {
+                "sentence": "They want to ___ next summer.",
+                "answer": "get married"
+              }
+            },
+            {
+              "id": "g:get divorced",
+              "en": "get divorced",
+              "ru": "развестись"
+            },
+            {
+              "id": "g:get injured",
+              "en": "get injured",
+              "ru": "получить травму",
+              "example": {
+                "sentence": "Wear a helmet so you don't ___.",
+                "answer": "get injured"
+              }
+            },
+            {
+              "id": "g:get hurt",
+              "en": "get hurt",
+              "ru": "пострадать, ушибиться"
+            },
+            {
+              "id": "g:get caught",
+              "en": "get caught",
+              "ru": "попасться"
+            },
+            {
+              "id": "g:get arrested",
+              "en": "get arrested",
+              "ru": "быть арестованным"
+            },
+            {
+              "id": "g:get paid",
+              "en": "get paid",
+              "ru": "получить оплату",
+              "example": {
+                "sentence": "We ___ every two weeks.",
+                "answer": "get paid"
+              }
+            },
+            {
+              "id": "g:get promoted",
+              "en": "get promoted",
+              "ru": "получить повышение"
+            },
+            {
+              "id": "g:get fired",
+              "en": "get fired",
+              "ru": "быть уволенным"
+            },
+            {
+              "id": "g:get invited",
+              "en": "get invited",
+              "ru": "получить приглашение"
+            }
+          ]
+        },
+        {
+          "name": "GET в выражениях",
+          "words": [
+            {
+              "id": "g:get started",
+              "en": "get started",
+              "ru": "начать",
+              "example": {
+                "sentence": "Let's ___ with the welding.",
+                "answer": "get started"
+              }
+            },
+            {
+              "id": "g:get some sleep",
+              "en": "get some sleep",
+              "ru": "немного поспать"
+            },
+            {
+              "id": "g:get some rest",
+              "en": "get some rest",
+              "ru": "отдохнуть",
+              "example": {
+                "sentence": "You look tired, ___.",
+                "answer": "get some rest"
+              }
+            },
+            {
+              "id": "g:get a move on",
+              "en": "get a move on",
+              "ru": "поторопиться",
+              "example": {
+                "sentence": "___, the bus is leaving!",
+                "answer": "get a move on"
+              }
+            },
+            {
+              "id": "g:get in touch",
+              "en": "get in touch",
+              "ru": "связаться",
+              "example": {
+                "sentence": "I'll ___ with you tomorrow.",
+                "answer": "get in touch"
+              }
+            },
+            {
+              "id": "g:get rid of",
+              "en": "get rid of",
+              "ru": "избавиться от",
+              "example": {
+                "sentence": "We need to ___ this old pipe.",
+                "answer": "get rid of"
+              }
+            },
+            {
+              "id": "g:get used to",
+              "en": "get used to",
+              "ru": "привыкнуть к",
+              "example": {
+                "sentence": "It's hard to ___ the cold weather.",
+                "answer": "get used to"
+              }
+            },
+            {
+              "id": "g:get the point",
+              "en": "get the point",
+              "ru": "понять суть",
+              "example": {
+                "sentence": "I don't ___. Can you explain again?",
+                "answer": "get the point"
+              }
+            },
+            {
+              "id": "g:get the idea",
+              "en": "get the idea",
+              "ru": "уловить идею"
+            },
+            {
+              "id": "g:get one's way",
+              "en": "get one's way",
+              "ru": "добиться своего"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "total_words": 366
+}

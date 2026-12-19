@@ -41,10 +41,13 @@ function loadData(json) {
 }
 /* Слова из JSON + свои слова («Мои слова», id вида u:word). */
 function rebuildWords() {
-  const mine = (Array.isArray(store.get('vcustom', [])) ? store.get('vcustom', []) : [])
-    .filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string')
-    .map(w => ({ id: 'u:' + w.en, deck: 'user', sec: 'Мои слова', en: w.en, ru: w.ru, s: null }));
-  DECKS = [...BASE_DECKS, { id: 'user', name: 'Мои слова' }];
+  const raw = Words.list().filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string');
+  const mine = raw.map(w => ({
+    id: Words.idOf(w), deck: w.set ? 'set:' + w.set : 'user', sec: w.sec || w.set || 'Мои слова', en: w.en, ru: w.ru,
+    s: Array.isArray(w.ex) && w.ex.length === 2 && w.ex[0] && w.ex[1] ? w.ex : null }));
+  const sets = [...new Set(raw.filter(w => w.set).map(w => w.set))];
+  const hasPlain = raw.some(w => !w.set);
+  DECKS = [...BASE_DECKS, ...(hasPlain || !raw.length ? [{ id: 'user', name: 'Мои слова' }] : []), ...sets.map(n => ({ id: 'set:' + n, name: n }))];
   WORDS = [...BASE_WORDS, ...mine]; BYID = {};
   WORDS.forEach(x => { BYID[x.id] = x; });
   if (!DECKS.some(d => d.id === F.deck)) F.deck = 'all';
@@ -148,12 +151,17 @@ function resetMode() {
   ({ cards: Cards.start, test: Test.setup, match: Match.start, learn: Learn.setup, data: Data.render, words: Words.render })[mode]();
 }
 
+function emptyHtml() {
+  return `<div class="panel center stack"><p style="margin:0">${WORDS.length ? 'В этом наборе нет слов.' : 'Пока нет слов.'}</p><p class="small muted" style="margin:0">Добавьте слова кнопкой «+» вверху или загрузите файл.</p><button class="btn primary" id="toWords">Добавить слова</button></div>`;
+}
+function wireEmpty() { const b = $('#toWords'); if (b) b.onclick = () => go('words'); }
+
 /* ===================== 1. КАРТОЧКИ ===================== */
 const Cards = {
   list: [], i: 0, front: 'en',
   start() { Cards.front = store.get('vfront', 'en'); Cards.list = getList(); Cards.i = 0; Cards.render(); },
   render() {
-    const L = Cards.list; if (!L.length) { V().innerHTML = '<p class="muted center">Нет слов в этом наборе.</p>'; return; }
+    const L = Cards.list; if (!L.length) { V().innerHTML = emptyHtml(); wireEmpty(); return; }
     const w = L[Cards.i], f = Cards.front === 'en';
     const a = f ? w.en : w.ru, b = f ? w.ru : w.en;
     V().innerHTML = `
@@ -240,7 +248,7 @@ const Match = {
     clearInterval(Match.timer);
     const L = getList(), picked = [];
     for (const w of shuffle(L)) { if (picked.length >= 6) break; if (picked.every(p => !overlap(p, w))) picked.push(w); }
-    if (picked.length < 3) { V().innerHTML = '<p class="muted center">Мало слов для игры — выберите набор побольше.</p>'; return; }
+    if (picked.length < 3) { V().innerHTML = '<p class="muted center">Мало слов для игры — нужно хотя бы 3 разных по смыслу.</p>' + (WORDS.length ? '' : emptyHtml()); wireEmpty(); return; }
     Match.tiles = shuffle(picked.flatMap(w => [{ w, side: 'en', t: clean(w.en) }, { w, side: 'ru', t: clean(w.ru) }]));
     Match.sel = null; Match.left = picked.length; Match.miss = 0; Match.t0 = Date.now();
     V().innerHTML = `<div class="row small muted" style="margin-bottom:10px"><span>Соедините слово с переводом</span><span class="grow"></span><span id="mt">0.0 с</span><span>· ошибок <b id="mm">0</b></span></div>
@@ -412,7 +420,10 @@ const Data = {
   merge(obj) {
     const okObj = obj && typeof obj === 'object';
     const src = okObj && obj.vprog && typeof obj.vprog === 'object' ? obj.vprog : null;
-    const custom = okObj && Array.isArray(obj.vcustom) ? obj.vcustom.filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string' && w.en.trim() && w.ru.trim()) : [];
+    const custom = okObj && Array.isArray(obj.vcustom) ? obj.vcustom.filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string' && w.en.trim() && w.ru.trim()).map(w => ({ en: w.en, ru: w.ru,
+      ...(typeof w.id === 'string' && w.id ? { id: w.id } : {}), ...(typeof w.set === 'string' && w.set ? { set: w.set } : {}),
+      ...(typeof w.sec === 'string' && w.sec ? { sec: w.sec } : {}),
+      ...(Array.isArray(w.ex) && w.ex.length === 2 && w.ex.every(x => typeof x === 'string' && x) ? { ex: w.ex } : {}) })) : [];
     if (!src && !custom.length) throw new Error('в файле нет прогресса.');
     const addedWords = Words.add(custom);
     if (!src) return { n: 0, skipped: 0, unknown: 0, addedWords };
@@ -494,7 +505,7 @@ async function start() {
   $('#wordsBtn').onclick = () => go('words');
   window.addEventListener('hashchange', () => { const m = location.hash.slice(1); if (m !== mode) go(m); });
   renderFilters();
-  go(location.hash.slice(1) || store.get('vmode', 'cards'));
+  go(location.hash.slice(1) || (WORDS.length ? store.get('vmode', 'cards') : 'words'));
 }
 start();
 

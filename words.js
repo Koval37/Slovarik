@@ -5,7 +5,8 @@ const Words = {
   draft: '', staged: null, msg: null, busy: null, ctrl: null, confirmAll: false,
 
   list() { const a = store.get('vcustom', []); return Array.isArray(a) ? a : []; },
-  key: en => String(en).trim().toLowerCase(),
+  idOf: w => w.id || 'u:' + w.en,
+  key: w => (w.set || '') + '\n' + String(w.en).trim().toLowerCase(),
 
   /* ---------- разбор текста ---------- */
   isEn: s => /[A-Za-z]/.test(s) && !/[А-Яа-яЁё]/.test(s),
@@ -29,7 +30,24 @@ const Words = {
     if (m2) { const r = Words.pair(m2[1], m2[2]); if (r) return r; }
     return undefined;
   },
+  /* Файл в формате slovarik_words.json (наборы → разделы → слова) или массив [{en, ru}]. */
+  parseJson(text) {
+    let d; try { d = JSON.parse(text); } catch (e) { return null; }
+    const items = [];
+    const clean = (w, extra) => {
+      if (!w || typeof w.en !== 'string' || typeof w.ru !== 'string') return;
+      const it = { en: w.en, ru: w.ru, ...extra };
+      if (typeof w.id === 'string' && w.id) it.id = w.id;
+      if (w.example && typeof w.example.sentence === 'string' && typeof w.example.answer === 'string') it.ex = [w.example.sentence, w.example.answer];
+      items.push(it);
+    };
+    if (Array.isArray(d)) d.forEach(w => clean(w, {}));
+    else if (d && Array.isArray(d.decks)) d.decks.forEach(k => (k.sections || []).forEach(s => (s.words || []).forEach(w => clean(w, { set: String(k.name || ''), sec: String(s.name || '') }))));
+    else return null;
+    return { items, bad: [] };
+  },
   parseText(text) {
+    if (/^\s*[\[{]/.test(text)) { const j = Words.parseJson(text); if (j) return j; }
     const items = [], bad = [];
     for (const raw of String(text).split(/\r?\n/)) {
       if (!raw.trim()) continue;
@@ -41,12 +59,12 @@ const Words = {
 
   /* Убирает повторы внутри пачки и уже существующие слова. */
   filterNew(items) {
-    const have = new Set(Words.list().map(w => Words.key(w.en))), out = []; let dup = 0;
+    const have = new Set(Words.list().map(Words.key)), out = []; let dup = 0;
     for (const it of items) {
-      const k = Words.key(it.en);
+      const k = Words.key(it);
       if (!it.en.trim() || !it.ru.trim()) continue;
       if (have.has(k)) { dup++; continue; }
-      have.add(k); out.push({ en: it.en.trim(), ru: it.ru.trim() });
+      have.add(k); out.push({ ...it, en: it.en.trim(), ru: it.ru.trim() });
     }
     return { out, dup };
   },
@@ -58,10 +76,9 @@ const Words = {
     rebuildWords(); fillDeckSelect(); renderFilters();
     return out.length;
   },
-  remove(en) {
-    const k = Words.key(en);
-    store.set('vcustom', Words.list().filter(w => Words.key(w.en) !== k));
-    const P = prog(); delete P['u:' + en]; saveProg(P);
+  remove(w0) {
+    store.set('vcustom', Words.list().filter(w => w !== w0 && Words.idOf(w) !== Words.idOf(w0)));
+    const P = prog(); delete P[Words.idOf(w0)]; saveProg(P);
     rebuildWords(); fillDeckSelect(); renderFilters();
   },
 
@@ -125,7 +142,7 @@ const Words = {
     const mine = Words.list(), key = LLM.getKey(), m = Words.msg; Words.msg = null;
     const busy = Words.busy;
     const staged = Words.staged;
-    V().innerHTML = `<h2>Мои слова</h2>
+    V().innerHTML = `<h2>Слова</h2>
       ${m ? `<div class="note ${m.kind}" style="margin:0 0 12px">${esc(m.text)}</div>` : ''}
       ${busy ? `<div class="panel stack"><div>${esc(busy)}</div><button class="btn" style="width:100%" id="cancel">Отмена</button></div>` : staged ? Words.previewHtml() : `
       <div class="panel stack">
@@ -136,10 +153,10 @@ const Words = {
       </div>
       <div class="panel stack mt">
         <b>Добавить списком или файлом</b>
-        <p class="small muted" style="margin:0">По одному слову в строке: <code>get up — вставать</code>, <code>get up - вставать</code>, <code>get up | вставать</code> или <code>get up вставать</code>. Файл .txt или .csv.</p>
+        <p class="small muted" style="margin:0">По одному слову в строке: <code>get up — вставать</code>, <code>get up - вставать</code>, <code>get up | вставать</code> или <code>get up вставать</code>. Файл .txt, .csv или .json (в формате slovarik_words.json: наборы, разделы и примеры сохранятся).</p>
         <textarea class="ans sm" id="wtxt" rows="5" placeholder="word — слово&#10;another word — другое слово" autocapitalize="off" spellcheck="false">${esc(Words.draft)}</textarea>
         <div class="row"><button class="btn grow" id="wfile">Загрузить файл</button><button class="btn primary grow" id="wparse">Разобрать</button></div>
-        <input type="file" id="wfilein" accept=".txt,.csv,text/plain,text/csv" hidden>
+        <input type="file" id="wfilein" accept=".txt,.csv,.json,text/plain,text/csv,application/json" hidden>
       </div>
       <div class="panel stack mt">
         <b>Из фото, PDF или текста — через ИИ</b>
@@ -157,10 +174,10 @@ const Words = {
           </div></details>
       </div>
       <div class="panel mt">
-        <div class="row"><b class="grow">Мои слова (${mine.length})</b>${mine.length ? '<button class="btn ghost small" id="delall">Удалить все</button>' : ''}</div>
+        <div class="row"><b class="grow">Слова в приложении (${mine.length})</b>${mine.length ? '<button class="btn ghost small" id="delall">Удалить все</button>' : ''}</div>
         <div id="dac"></div>
         ${mine.length ? `<ul class="list">${mine.map((w, i) => `<li class="row"><span class="grow"><b>${esc(w.en)}</b> — ${esc(w.ru)}</span><button class="btn ghost small" data-del="${i}" aria-label="Удалить слово ${esc(w.en)}">×</button></li>`).join('')}</ul>`
-          : '<p class="small muted">Пока пусто. Добавленные слова появятся в наборе «Мои слова» во всех режимах.</p>'}
+          : '<p class="small muted">Пока пусто. Добавьте слова выше — они появятся во всех режимах.</p>'}
       </div>`}`;
     Words.wire();
   },
@@ -217,11 +234,11 @@ const Words = {
     });
     on('adel', () => { LLM.setKey(''); Words.msg = { kind: 'ok', text: 'Ключ удалён с этого устройства.' }; Words.draft = $('#wtxt').value; Words.render(); });
     // список
-    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const w = Words.list()[+b.dataset.del]; if (w) { Words.draft = $('#wtxt').value; Words.remove(w.en); Words.render(); } });
+    document.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { const w = Words.list()[+b.dataset.del]; if (w) { Words.draft = $('#wtxt').value; Words.remove(w); Words.render(); } });
     on('delall', () => {
       $('#dac').innerHTML = '<div class="row mt"><span class="small grow">Удалить все мои слова и их прогресс?</span><button class="btn small" id="dn">Нет</button><button class="btn small primary" id="dy">Да</button></div>';
       $('#dn').onclick = () => { $('#dac').innerHTML = ''; };
-      $('#dy').onclick = () => { const P = prog(); Words.list().forEach(w => delete P['u:' + w.en]); saveProg(P); store.set('vcustom', []); rebuildWords(); fillDeckSelect(); renderFilters(); Words.msg = { kind: 'ok', text: 'Все свои слова удалены.' }; Words.render(); };
+      $('#dy').onclick = () => { const P = prog(); Words.list().forEach(w => delete P[Words.idOf(w)]); saveProg(P); store.set('vcustom', []); rebuildWords(); fillDeckSelect(); renderFilters(); Words.msg = { kind: 'ok', text: 'Все слова удалены.' }; Words.render(); };
     });
   }
 };

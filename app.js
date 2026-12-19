@@ -26,16 +26,33 @@ const store = {
 function prog() { let p = store.get('vprog', null); if (!p || typeof p !== 'object') { p = {}; MEM.vprog = p; } return p; }
 function saveProg(P) { store.set('vprog', P); }
 
+const F = { deck: 'all' };
+
 /* ===================== ДАННЫЕ ===================== */
-let DECKS = [], WORDS = [], BYID = {};
+let DECKS = [], WORDS = [], BYID = {}, BASE_DECKS = [], BASE_WORDS = [];
 function loadData(json) {
-  DECKS = json.decks.map(d => ({ id: d.id, name: d.name }));
-  WORDS = []; BYID = {};
+  BASE_DECKS = json.decks.map(d => ({ id: d.id, name: d.name }));
+  BASE_WORDS = [];
   for (const d of json.decks) for (const s of d.sections) for (const w of s.words) {
-    const x = { id: w.id, deck: d.id, sec: s.name, en: w.en, ru: w.ru,
-      s: w.example ? [w.example.sentence, w.example.answer] : null };
-    WORDS.push(x); BYID[x.id] = x;
+    BASE_WORDS.push({ id: w.id, deck: d.id, sec: s.name, en: w.en, ru: w.ru,
+      s: w.example ? [w.example.sentence, w.example.answer] : null });
   }
+  rebuildWords();
+}
+/* Слова из JSON + свои слова («Мои слова», id вида u:word). */
+function rebuildWords() {
+  const mine = (Array.isArray(store.get('vcustom', [])) ? store.get('vcustom', []) : [])
+    .filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string')
+    .map(w => ({ id: 'u:' + w.en, deck: 'user', sec: 'Мои слова', en: w.en, ru: w.ru, s: null }));
+  DECKS = [...BASE_DECKS, { id: 'user', name: 'Мои слова' }];
+  WORDS = [...BASE_WORDS, ...mine]; BYID = {};
+  WORDS.forEach(x => { BYID[x.id] = x; });
+  if (!DECKS.some(d => d.id === F.deck)) F.deck = 'all';
+}
+function fillDeckSelect() {
+  const sel = $('#deckSel');
+  sel.innerHTML = '<option value="all">Все слова</option>' + DECKS.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+  sel.value = F.deck;
 }
 
 /* ===================== ПРОВЕРКА ОТВЕТОВ (ТЗ, раздел 8) ===================== */
@@ -108,7 +125,6 @@ const spkBtn = t => canSpeak ? `<button class="say" data-say="${esc(t)}" aria-la
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say); } }, true);
 
 /* ===================== ФИЛЬТР ===================== */
-const F = { deck: 'all' };
 function getList() { return WORDS.filter(w => F.deck === 'all' || w.deck === F.deck); }
 function renderFilters() {
   $('#deckSel').value = F.deck;
@@ -120,7 +136,7 @@ function renderFilters() {
 const MODES = ['cards', 'test', 'match', 'learn'];
 let mode = 'cards';
 function go(m) {
-  if (!MODES.includes(m) && m !== 'data') m = 'cards';
+  if (!MODES.includes(m) && !['data', 'words'].includes(m)) m = 'cards';
   mode = m;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   if (MODES.includes(m)) store.set('vmode', m);
@@ -129,7 +145,7 @@ function go(m) {
 }
 function resetMode() {
   clearTimers();
-  ({ cards: Cards.start, test: Test.setup, match: Match.start, learn: Learn.setup, data: Data.render })[mode]();
+  ({ cards: Cards.start, test: Test.setup, match: Match.start, learn: Learn.setup, data: Data.render, words: Words.render })[mode]();
 }
 
 /* ===================== 1. КАРТОЧКИ ===================== */
@@ -390,12 +406,16 @@ const Learn = {
 const Data = {
   msg: null,
   build() {
-    return { app: 'slovarik', format: 1, exported: new Date().toISOString(), vprog: prog(), vbest: store.get('vbest', null) };
+    return { app: 'slovarik', format: 1, exported: new Date().toISOString(), vprog: prog(), vbest: store.get('vbest', null), vcustom: Words.list() };
   },
   /* Слияние (ТЗ, п. 9): m — логическое ИЛИ, e — максимум, vbest — минимум. */
   merge(obj) {
-    const src = obj && typeof obj === 'object' ? (obj.vprog && typeof obj.vprog === 'object' ? obj.vprog : null) : null;
-    if (!src) throw new Error('В файле нет прогресса (поле vprog).');
+    const okObj = obj && typeof obj === 'object';
+    const src = okObj && obj.vprog && typeof obj.vprog === 'object' ? obj.vprog : null;
+    const custom = okObj && Array.isArray(obj.vcustom) ? obj.vcustom.filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string' && w.en.trim() && w.ru.trim()) : [];
+    if (!src && !custom.length) throw new Error('в файле нет прогресса.');
+    const addedWords = Words.add(custom);
+    if (!src) return { n: 0, skipped: 0, unknown: 0, addedWords };
     const P = prog(); let n = 0, skipped = 0;
     for (const id of Object.keys(src)) {
       const r = src[id];
@@ -406,7 +426,7 @@ const Data = {
     saveProg(P);
     const rb = obj.vbest, lb = store.get('vbest', null);
     if (typeof rb === 'number' && rb > 0) store.set('vbest', lb == null ? rb : Math.min(lb, rb));
-    return { n, skipped, unknown: Object.keys(src).filter(id => !BYID[id]).length };
+    return { n, skipped, unknown: Object.keys(src).filter(id => !BYID[id]).length, addedWords };
   },
   async exportFile() {
     const text = JSON.stringify(Data.build(), null, 1);
@@ -428,7 +448,7 @@ const Data = {
     try {
       const r = Data.merge(JSON.parse(await file.text()));
       renderFilters();
-      Data.show('ok', `Импортировано слов: ${r.n}.` + (r.skipped ? ` Пропущено повреждённых записей: ${r.skipped}.` : '') + (r.unknown ? ` Не найдено в словаре: ${r.unknown} (сохранены).` : ''));
+      Data.show('ok', `Прогресс: записей ${r.n}.` + (r.addedWords ? ` Добавлено своих слов: ${r.addedWords}.` : '') + (r.skipped ? ` Пропущено повреждённых записей: ${r.skipped}.` : '') + (r.unknown ? ` Не найдено в словаре: ${r.unknown} (сохранены).` : ''));
     } catch (e) {
       const why = e instanceof SyntaxError ? 'это не файл прогресса (не JSON).' : (e && e.message ? e.message : 'неверный файл.');
       Data.show('bad', 'Не удалось импортировать: ' + why + ' Прогресс не изменён.');
@@ -466,11 +486,12 @@ async function start() {
     return;
   }
   const sel = $('#deckSel');
-  sel.innerHTML = '<option value="all">Все слова</option>' + DECKS.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
   const saved = store.get('vf', null); if (saved && saved.deck && DECKS.some(d => d.id === saved.deck)) F.deck = saved.deck;
+  fillDeckSelect();
   sel.onchange = e => { F.deck = e.target.value; store.set('vf', { deck: F.deck }); renderFilters(); resetMode(); };
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.m));
   $('#dataBtn').onclick = () => go('data');
+  $('#wordsBtn').onclick = () => go('words');
   window.addEventListener('hashchange', () => { const m = location.hash.slice(1); if (m !== mode) go(m); });
   renderFilters();
   go(location.hash.slice(1) || store.get('vmode', 'cards'));

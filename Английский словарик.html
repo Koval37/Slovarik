@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Английский словарик</title>
+<style>
+:root{
+  --bg:#f6f5f2;--card:#ffffff;--text:#1d1d1f;--muted:#6b6b70;--line:#e3e1dc;
+  --accent:#2f5bd3;--accent-soft:#e8eefc;--ok:#1f9d55;--ok-soft:#e3f5ea;--bad:#d64545;--bad-soft:#fbe7e7;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 4px 14px rgba(0,0,0,.06);
+}
+@media (prefers-color-scheme:dark){
+  :root{--bg:#141416;--card:#1f1f23;--text:#f2f2f4;--muted:#9a9aa2;--line:#2e2e34;
+  --accent:#7b9cff;--accent-soft:#232b45;--ok:#3ecf7a;--ok-soft:#173226;--bad:#ff6b6b;--bad-soft:#3a1d1f;
+  --shadow:0 1px 2px rgba(0,0,0,.3),0 4px 14px rgba(0,0,0,.35);}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+body{min-height:100vh;padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 14px 10px;border-bottom:1px solid var(--line)}
+.filters{display:flex;gap:8px}
+select{flex:1;min-width:0;font:inherit;font-size:14px;padding:9px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.count{font-size:12px;color:var(--muted);margin-top:6px}
+main{max-width:640px;margin:0 auto;padding:16px 14px}
+nav{position:fixed;left:0;right:0;bottom:0;z-index:6;display:flex;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:12px;padding:6px 2px;display:flex;flex-direction:column;align-items:center;gap:3px;border-radius:10px}
+nav button svg{width:22px;height:22px}
+nav button.on{color:var(--accent);background:var(--accent-soft)}
+h2{font-size:20px;margin:0 0 12px}
+.muted{color:var(--muted)}
+.small{font-size:13px}
+.btn{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--card);color:var(--text);padding:11px 14px;border-radius:12px;cursor:pointer}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+.btn.ghost{background:none}
+.btn:disabled{opacity:.45}
+.row{display:flex;gap:8px;align-items:center}
+.row.wrap{flex-wrap:wrap}
+.grow{flex:1}
+.panel{background:var(--card);border-radius:16px;box-shadow:var(--shadow);padding:16px}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px}
+.seg button{flex:1;border:0;background:none;color:var(--muted);font:inherit;font-size:14px;padding:8px 4px;border-radius:9px}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+/* flashcards */
+.fc{perspective:1200px;height:300px;margin:4px 0 14px;cursor:pointer;user-select:none}
+.fc-in{position:relative;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:var(--card);border-radius:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.face.back{transform:rotateY(180deg)}
+.face .big{font-size:28px;font-weight:600;line-height:1.25}
+.face .lab{position:absolute;top:14px;left:16px;font-size:12px;color:var(--muted)}
+.face .hint{position:absolute;bottom:14px;font-size:12px;color:var(--muted)}
+.say{position:absolute;top:8px;right:8px;border:0;background:none;color:var(--accent);padding:8px;border-radius:10px}
+.say svg{width:22px;height:22px}
+.prog{height:6px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog>div{height:100%;background:var(--accent);transition:width .3s}
+/* quiz */
+.prompt{font-size:24px;font-weight:600;text-align:center;padding:26px 12px;line-height:1.3;position:relative}
+.prompt .sent{font-size:20px;font-weight:500}
+.prompt .sub{display:block;font-size:13px;font-weight:400;color:var(--muted);margin-top:8px}
+.opts{display:grid;gap:10px}
+.opt{font:inherit;font-size:16px;text-align:left;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}
+.opt.ok{border-color:var(--ok);background:var(--ok-soft)}
+.opt.bad{border-color:var(--bad);background:var(--bad-soft)}
+.opt:disabled{cursor:default}
+input.ans{width:100%;font:inherit;font-size:18px;padding:14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);outline:none}
+input.ans:focus{border-color:var(--accent)}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:15px}
+.fb.ok{background:var(--ok-soft);color:var(--ok)}
+.fb.bad{background:var(--bad-soft)}
+.fb.bad b{color:var(--bad)}
+.tag{display:inline-block;font-size:11px;letter-spacing:.03em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+/* match */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.tile{min-height:78px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:14px;line-height:1.2;padding:8px 6px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;transition:opacity .35s,transform .35s,background .2s;word-break:break-word}
+.tile.en{font-weight:600}
+.tile.sel{border-color:var(--accent);background:var(--accent-soft)}
+.tile.ok{border-color:var(--ok);background:var(--ok-soft)}
+.tile.bad{border-color:var(--bad);background:var(--bad-soft);animation:shake .35s}
+.tile.gone{opacity:0;transform:scale(.85);pointer-events:none}
+@keyframes shake{25%{transform:translateX(-4px)}75%{transform:translateX(4px)}}
+.stat{display:flex;gap:10px;margin:12px 0}
+.stat div{flex:1;background:var(--card);border-radius:14px;box-shadow:var(--shadow);padding:12px;text-align:center}
+.stat b{display:block;font-size:22px}
+.stat span{font-size:12px;color:var(--muted)}
+.list{margin:10px 0 0;padding:0;list-style:none}
+.list li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14px}
+.list li b{font-weight:600}
+.center{text-align:center}
+.mt{margin-top:14px}
+label.lbl{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
+</style>
+</head>
+<body>
+<header>
+  <div class="filters">
+    <select id="deckSel" aria-label="Набор">
+      <option value="all">Все слова</option>
+      <option value="c">Связки</option>
+      <option value="p">Профессиональные</option>
+      <option value="g">Глагол GET</option>
+    </select>
+  </div>
+  <div class="count" id="count"></div>
+</header>
+<main id="view"></main>
+<nav id="nav">
+  <button data-m="cards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12"/></svg>Карточки</button>
+  <button data-m="test"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="5" cy="6" r="1.6"/><circle cx="5" cy="12" r="1.6"/><circle cx="5" cy="18" r="1.6"/><path d="M10 6h10M10 12h10M10 18h10"/></svg>Тест</button>
+  <button data-m="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Пары</button>
+  <button data-m="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Учить</button>
+</nav>
+
+<script>
+/* ===================== ДАННЫЕ ===================== */
+const RAW_C = `#Добавить мысль
+also|также
+besides|кроме того
+moreover|более того
+in addition|вдобавок
+furthermore|к тому же
+as well|тоже, также (в конце фразы)
+on top of that|плюс ко всему
+#Противопоставить
+however|однако
+although|хотя
+even though|даже несмотря на то что
+instead|вместо этого
+on the other hand|с другой стороны
+anyway|так или иначе, в любом случае
+still|всё же, тем не менее
+despite|несмотря на
+#Причина и следствие
+because of|из-за
+due to|по причине, из-за
+since|поскольку
+so|поэтому, так что
+therefore|следовательно
+as a result|в результате
+that's why|вот почему
+otherwise|иначе, в противном случае
+#Уточнить и объяснить
+essentially|по сути
+basically|в основном, по сути
+actually|на самом деле
+in other words|другими словами
+I mean|то есть, я имею в виду
+for example|например
+such as|такие как
+especially|особенно
+in fact|фактически, на деле
+#Время и порядок
+first of all|прежде всего
+then|затем
+after that|после этого
+meanwhile|тем временем
+eventually|в конце концов, со временем
+finally|наконец
+as soon as|как только
+so far|пока что, на данный момент
+#Частота
+as usual|как обычно
+usually|обычно
+once in a while|время от времени
+hardly ever|почти никогда
+#Мнение и итог
+in my opinion|по моему мнению
+to be honest|честно говоря
+obviously|очевидно
+probably|вероятно
+in general|в целом
+in short|короче говоря
+#Синонимы after и then
+afterwards|потом, после этого
+later / later on|позже
+next|дальше, следующим шагом
+subsequently|впоследствии (формально)
+following|после, вслед за
+once|как только, после того как
+after which|после чего
+by then|к тому времени
+at that point|в тот момент, тут
+since then|с тех пор
+from then on|с тех пор и дальше
+in the end|в итоге`;
+
+const RAW_P = `#Трубы и фитинги
+pipe|труба
+piping / pipework|трубопровод, трубная разводка
+pipeline|трубопровод (магистраль)
+elbow / bend|отвод, колено
+tee|тройник
+reducer|переход (с диаметра на диаметр)
+flange|фланец
+coupling|муфта
+gasket|прокладка
+bolt / nut / washer|болт / гайка / шайба
+diameter|диаметр
+wall thickness|толщина стенки
+stainless steel|нержавеющая сталь
+#Клапаны
+valve|клапан, вентиль
+ball valve|шаровой кран
+gate valve|задвижка
+check valve / non-return valve|обратный клапан
+butterfly valve|дисковый затвор
+fire damper|противопожарная заслонка
+leak / to leak|утечка / протекать
+#Вентиляция
+duct / ductwork|воздуховод / система воздуховодов
+fan|вентилятор
+air flow|поток воздуха
+grille / diffuser|решётка / диффузор
+insulation|изоляция
+penetration|проход через переборку или палубу
+#Крепёж и подвески
+hanger|подвеска
+support|опора
+bracket|кронштейн
+clamp / pipe clamp|хомут
+threaded rod|шпилька, резьбовая штанга
+to fasten / to tighten|закрепить / затянуть
+bulkhead|переборка
+deck plate|палубный настил
+deckhead|потолок помещения на судне
+#Сварка и монтаж
+welding / to weld|сварка / варить
+weld seam / joint|сварной шов / соединение
+tack weld|прихватка
+grinder / to grind|болгарка / шлифовать
+to cut|резать
+to install / installation|устанавливать / монтаж
+to align|выравнивать, центровать
+to measure / measurement|измерять / замер
+pressure test|опрессовка
+#Работа и общение
+drawing|чертёж
+foreman / supervisor|мастер / бригадир
+task / job|задание, работа
+tool / toolbox|инструмент / ящик для инструментов
+safety / PPE|безопасность / средства защиты
+to be finished / done|быть готовым, закончено
+#Инструменты
+wrench / spanner|гаечный ключ
+adjustable wrench|разводной ключ
+pipe wrench|трубный ключ
+socket set|набор головок
+screwdriver|отвёртка
+drill / to drill|дрель / сверлить
+drill bit|сверло
+hammer|молоток
+tape measure|рулетка
+spirit level|уровень
+marker|маркер
+file|напильник
+pipe cutter|труборез
+pipe bender|трубогиб
+hacksaw|ножовка по металлу
+cutting disc / grinding disc|отрезной / шлифовальный диск
+torch / flashlight|фонарик
+ladder / scaffolding|лестница / леса
+extension cord|удлинитель
+vice|тиски
+#Материалы и детали
+sheet metal|листовой металл
+carbon steel|углеродистая сталь
+copper|медь
+aluminium|алюминий
+plastic pipe|пластиковая труба
+hose|шланг
+sealant|герметик
+nipple|ниппель, резьбовой переходник
+screw|винт, шуруп
+rivet|заклёпка
+spare part|запчасть
+fitting|фитинг, соединительная деталь
+end cap / plug|заглушка
+sleeve|гильза, втулка
+bushing|втулка, переходная муфта
+#Сварка подробнее
+welder|сварщик
+welding machine|сварочный аппарат
+electrode / welding rod|электрод
+filler wire|сварочная проволока
+shielding gas|защитный газ
+welding mask / helmet|сварочная маска
+welding gloves|сварочные перчатки
+spatter|брызги металла
+slag|шлак
+root pass|корневой проход
+bevel / to bevel|фаска / снять фаску
+gap|зазор
+porosity|пористость шва
+crack|трещина
+hot work permit|допуск на огневые работы
+#Чертежи и размеры
+isometric drawing|изометрический чертёж
+layout|схема расположения
+dimension|размер
+length / width / height|длина / ширина / высота
+tolerance|допуск (по размеру)
+elevation|высотная отметка
+centre line|осевая линия
+revision|ревизия, версия чертежа
+spool|шпуль, готовая секция трубы
+frame number|номер шпангоута
+draught / draft|осадка
+waterline|ватерлиния
+engine room|машинное отделение
+cabin|каюта
+tank|цистерна, танк
+#Безопасность
+hard hat|каска
+safety glasses|защитные очки
+ear protection|защита слуха
+safety shoes|защитная обувь
+harness|страховочная привязь
+fire extinguisher|огнетушитель
+fire watch|пожарный наблюдатель
+confined space|замкнутое пространство
+ventilation fan|вентилятор для проветривания
+emergency exit|аварийный выход
+first aid|первая помощь
+injury|травма
+hazard / risk|опасность / риск
+lockout / tagout|блокировка и маркировка оборудования
+be careful / watch out|осторожно
+#Рабочие глаголы
+to assemble / to dismantle|собирать / разбирать
+to replace|заменить
+to adjust|отрегулировать, подогнать
+to check / to inspect|проверить / осмотреть
+to fix / to repair|починить
+to connect / to disconnect|подключить / отсоединить
+to lift / to lower|поднять / опустить
+to mark|разметить
+to fit|подходить по размеру
+to remove|снять, убрать
+#Рабочие фразы
+Where should I install this?|Куда это ставить?
+It doesn't fit.|Не подходит.
+The pipe is too short / too long.|Труба коротковата / длинновата.
+I need a bigger / smaller size.|Мне нужен размер больше / меньше.
+Can you show me on the drawing?|Можете показать на чертеже?
+Which drawing is this?|Это какой чертёж?
+It's missing.|Этого не хватает.
+I'm done with this part.|Я закончил эту часть.
+What's next?|Что дальше?
+Could you help me hold this?|Помогите подержать, пожалуйста.
+#Шестигранники и резьба
+hex key / Allen key|шестигранник (ключ-шестигранник)
+hex key set|набор шестигранников
+hex bolt / hex nut|болт / гайка с шестигранной головкой
+thread|резьба
+internal thread / external thread|внутренняя / наружная резьба
+to thread / to cut a thread|нарезать резьбу
+tap|метчик (для внутренней резьбы)
+tap wrench|вороток для метчика
+die|плашка (для наружной резьбы)
+die stock / die holder|плашкодержатель
+pipe threader / threading machine|резьбонарезной станок для труб
+thread gauge / pitch gauge|резьбомер
+thread pitch|шаг резьбы
+cutting oil|смазочно-охлаждающее масло для резьбы
+thread sealant / PTFE tape|резьбовой герметик / фум-лента
+centre punch / center punch|кернер
+to punch / to mark the hole|накернить, наметить отверстие
+automatic centre punch|автоматический кернер
+scriber|чертилка
+#Кабельные трассы
+cable tray|кабельный лоток
+cable ladder|кабельная лестница (лоток-лестница)
+cable route / cableway|кабельная трасса
+cable|кабель
+cable tie|кабельная стяжка
+cable gland|кабельный ввод
+junction box|распределительная коробка
+conduit|защитная труба для кабеля
+switchboard|главный распределительный щит
+electrical panel / cabinet|электрощит / шкаф
+#Машинное отделение
+main engine|главный двигатель
+auxiliary engine|вспомогательный двигатель
+gearbox / reduction gear|коробка передач / редуктор
+generator / genset|генератор / дизель-генератор
+turbine|турбина
+gas turbine / steam turbine|газовая / паровая турбина
+shaft / propeller shaft|вал / гребной вал
+shaft line|валопровод
+propeller|гребной винт
+thruster / bow thruster|подруливающее устройство / носовое подруливающее
+pump|насос
+bilge pump|осушительный (трюмный) насос
+fuel pump / oil pump|топливный / масляный насос
+cooling water pump|насос охлаждающей воды
+heat exchanger|теплообменник
+cooler|охладитель
+boiler|котёл
+compressor|компрессор
+separator / purifier|сепаратор
+filter|фильтр
+exhaust pipe / exhaust gas|выхлопная труба / выхлопные газы
+silencer / muffler|глушитель
+fuel tank / day tank|топливная цистерна / расходная цистерна
+lube oil|смазочное масло
+fresh water generator|опреснительная установка
+steering gear|рулевая машина
+control room|пост управления (ЦПУ)
+foundation / seating|фундамент под оборудование
+#Части корабля
+hull|корпус
+bow|нос
+stern|корма
+starboard|правый борт
+port / port side|левый борт
+forward / aft|в нос / в корму
+midship|середина судна
+keel|киль
+bottom / double bottom|днище / двойное дно
+side / shell plating|борт / наружная обшивка
+deck / main deck|палуба / главная палуба
+superstructure|надстройка
+bridge / wheelhouse|мостик / рулевая рубка
+mast|мачта
+funnel|дымовая труба
+rudder|руль
+anchor|якорь
+hatch|люк
+watertight door|водонепроницаемая дверь
+compartment|отсек
+hold / cargo hold|трюм
+accommodation|жилые помещения
+galley|камбуз (кухня)
+railing / handrail|леер / поручень
+companionway / gangway|трап между палубами / сходня`;
+
+const RAW_G = `#GET + предлог (фразовые глаголы)
+get up|вставать
+get down|спускаться, слезать
+get in|садиться (в машину), входить
+get out|выходить, выбираться
+get on|садиться (в автобус, поезд)
+get off|выходить (из автобуса, поезда)
+get back|возвращаться
+get away|уезжать, сбегать
+get along|ладить
+get over|преодолеть, оправиться от
+get through|справиться, пройти через
+get across|донести мысль, объяснить
+get around|передвигаться, обойти (проблему)
+get together|собираться вместе
+get by|обходиться, сводить концы с концами
+get ahead|добиться успеха, продвинуться
+get away with|сойти с рук, избежать наказания
+get out of|отвертеться от, увильнуть
+#GET + прилагательное
+get tired|уставать
+get angry|злиться
+get nervous|нервничать
+get cold|замерзать
+get warm|согреваться
+get hot|становиться жарко
+get dark|темнеть
+get light|светать
+get better|становиться лучше
+get worse|становиться хуже
+get older|стареть
+get ready|готовиться, собираться
+get dressed|одеваться
+get lost|заблудиться
+get sick|заболеть
+get wet|промокнуть
+get dry|высохнуть
+get busy|заняться делом
+#GET + существительное
+get a job|устроиться на работу
+get a message|получить сообщение
+get a ticket|купить билет, получить штраф
+get a present|получить подарок
+get a chance|получить шанс
+get permission|получить разрешение
+get information|получить информацию
+get a passport|получить паспорт
+get a salary|получать зарплату
+get a phone call|получить звонок
+#GET + место
+get to work|добраться до работы
+get to school|добраться до школы
+get to the station|добраться до станции
+get home|добраться домой
+get to know|познакомиться, узнать поближе
+get to do something|получить возможность что-то сделать
+#GET + состояние
+get married|пожениться
+get divorced|развестись
+get injured|получить травму
+get hurt|пострадать, ушибиться
+get caught|попасться
+get arrested|быть арестованным
+get paid|получить оплату
+get promoted|получить повышение
+get fired|быть уволенным
+get invited|получить приглашение
+#GET в выражениях
+get started|начать
+get some sleep|немного поспать
+get some rest|отдохнуть
+get a move on|поторопиться
+get in touch|связаться
+get rid of|избавиться от
+get used to|привыкнуть к
+get the point|понять суть
+get the idea|уловить идею
+get one's way|добиться своего`;
+
+/* Предложения с пропуском: ключ = английское слово, [предложение, ответ (варианты через /)] */
+const SENT = {
+"also":["I ___ need a bigger wrench.","also"],
+"besides":["I don't want to go. ___, it's raining.","besides"],
+"moreover":["The job is hard. ___, the pay is low.","moreover"],
+"in addition":["___ to welding, I install ducts.","in addition"],
+"furthermore":["The valve leaks. ___, it's the wrong size.","furthermore"],
+"as well":["Can you bring the clamps ___?","as well"],
+"on top of that":["I was late, and ___, I forgot my helmet.","on top of that"],
+"however":["The pipe fits. ___, the flange is wrong.","however"],
+"although":["___ I was tired, I finished the job.","although"],
+"even though":["He came to work ___ he was sick.","even though"],
+"instead":["We had no copper pipe, so we used steel ___.","instead"],
+"on the other hand":["The job is hard. ___, the pay is good.","on the other hand"],
+"anyway":["It's raining, but I'll go ___.","anyway"],
+"still":["I checked it twice, but it ___ leaks.","still"],
+"despite":["We finished on time ___ the problems.","despite"],
+"because of":["We stopped work ___ the rain.","because of"],
+"due to":["The test was delayed ___ a leak.","due to"],
+"since":["___ you're here, help me lift this.","since"],
+"so":["The pipe was too long, ___ I cut it.","so"],
+"therefore":["The weld has cracks. ___, we must redo it.","therefore"],
+"as a result":["The valve was open. ___, water leaked everywhere.","as a result"],
+"that's why":["I forgot my key. ___ I'm late.","that's why"],
+"otherwise":["Wear your glasses, ___ you can hurt your eyes.","otherwise"],
+"essentially":["___, the system is the same as before.","essentially"],
+"basically":["___, we need to replace all the pipes.","basically"],
+"actually":["I thought it was steel, but it's ___ copper.","actually"],
+"in other words":["The weld failed. ___, we have to start again.","in other words"],
+"I mean":["We need a smaller one. ___, a 20 mm pipe.","I mean"],
+"for example":["We use many tools, ___ grinders and drills.","for example"],
+"such as":["Bring some tools, ___ a hammer and a file.","such as"],
+"especially":["Be careful, ___ in the engine room.","especially"],
+"in fact":["It's not hard. ___, it's quite easy.","in fact"],
+"first of all":["___, check the drawing.","first of all"],
+"then":["Cut the pipe, ___ grind the edge.","then"],
+"after that":["We welded the flange. ___, we tested it.","after that"],
+"meanwhile":["I'll cut the pipes. ___, you can mark the holes.","meanwhile"],
+"eventually":["We searched for hours, and ___ we found the leak.","eventually"],
+"finally":["___, the job is done!","finally"],
+"as soon as":["Call me ___ you finish.","as soon as"],
+"so far":["___, everything is going well.","so far"],
+"as usual":["He was late, ___.","as usual"],
+"usually":["I ___ start work at six.","usually"],
+"once in a while":["We go to the sauna ___.","once in a while"],
+"hardly ever":["He ___ makes mistakes.","hardly ever"],
+"in my opinion":["___, this valve is too small.","in my opinion"],
+"to be honest":["___, I don't understand this drawing.","to be honest"],
+"obviously":["___, we can't weld near the fuel tank.","obviously"],
+"probably":["It will ___ take two days.","probably"],
+"in general":["___, the work is going well.","in general"],
+"in short":["___, we need more time.","in short"],
+"afterwards":["Let's finish this. We can eat ___.","afterwards"],
+"later / later on":["I'll check it ___.","later / later on"],
+"next":["What should I do ___?","next"],
+"subsequently":["The pipe was tested and ___ approved.","subsequently"],
+"following":["___ the meeting, we started work.","following"],
+"once":["___ the pipe is fixed, we can test it.","once"],
+"after which":["We tested the system, ___ we went home.","after which"],
+"by then":["Come at five. I'll be done ___.","by then"],
+"at that point":["The pressure dropped, and ___ we stopped the test.","at that point"],
+"since then":["I moved here in 2022. ___, I've worked at the shipyard.","since then"],
+"from then on":["I got hurt once. ___, I always wear gloves.","from then on"],
+"in the end":["It was hard, but ___ we did it.","in the end"],
+"pipe":["This ___ is too short.","pipe"],
+"flange":["Tighten the bolts on the ___.","flange"],
+"gasket":["Put a new ___ between the flanges.","gasket"],
+"valve":["Close the ___ before you cut.","valve"],
+"leak / to leak":["There is a ___ at this joint.","leak"],
+"duct / ductwork":["The air ___ goes through the bulkhead.","duct"],
+"fan":["Turn on the ___, it's hot in here.","fan"],
+"hanger":["Hang the pipe on this ___.","hanger"],
+"bracket":["Weld the ___ to the bulkhead.","bracket"],
+"clamp / pipe clamp":["Fix the pipe with a ___.","clamp / pipe clamp"],
+"bulkhead":["The pipe goes through the ___.","bulkhead"],
+"tack weld":["Make a ___ first, then check it.","tack weld"],
+"to align":["We need to ___ the pipes before welding.","align"],
+"pressure test":["Tomorrow we have a ___ of the system.","pressure test"],
+"foreman / supervisor":["Ask the ___ about the next job.","foreman / supervisor"],
+"wrench / spanner":["Give me a 17 mm ___.","wrench / spanner"],
+"drill bit":["I need a 10 mm ___.","drill bit"],
+"tape measure":["Measure the length with a ___.","tape measure"],
+"spirit level":["Check that it's straight with a ___.","spirit level"],
+"hacksaw":["Cut the rod with a ___.","hacksaw"],
+"sealant":["Put some ___ on the joint.","sealant"],
+"spare part":["We are waiting for a ___.","spare part"],
+"end cap / plug":["Close the open end with a ___.","end cap / plug"],
+"gap":["Leave a 2 mm ___ between the pipes.","gap"],
+"hot work permit":["You need a ___ before welding.","hot work permit"],
+"tolerance":["The ___ is plus or minus 2 mm.","tolerance"],
+"engine room":["The main engine is in the ___.","engine room"],
+"harness":["Wear a ___ when you work up high.","harness"],
+"fire extinguisher":["Keep a ___ near the welding area.","fire extinguisher"],
+"confined space":["Never work alone in a ___.","confined space"],
+"to replace":["We must ___ this gasket.","replace"],
+"to check / to inspect":["Please ___ the welds.","check / inspect"],
+"to fix / to repair":["Can you ___ this leak?","fix / repair"],
+"to remove":["___ the old pipe first.","remove"],
+"hex key / Allen key":["I need a 6 mm ___.","hex key / allen key"],
+"tap":["Use a ___ to cut the inner thread.","tap"],
+"die":["Use a ___ to cut the outer thread.","die"],
+"centre punch / center punch":["Mark the hole with a ___ before drilling.","centre punch / center punch"],
+"cable tray":["Fix the cables to the ___.","cable tray"],
+"cable tie":["Tie the cables together with a ___.","cable tie"],
+"main engine":["The ___ drives the propeller.","main engine"],
+"gearbox / reduction gear":["The ___ is between the engine and the shaft.","gearbox / reduction gear"],
+"generator / genset":["The ___ makes electricity.","generator / genset"],
+"pump":["The ___ moves the water.","pump"],
+"bilge pump":["The ___ removes water from the bottom of the ship.","bilge pump"],
+"bow":["The front of the ship is the ___.","bow"],
+"stern":["The back of the ship is the ___.","stern"],
+"starboard":["The right side of the ship is ___.","starboard"],
+"port / port side":["The left side of the ship is ___.","port / port side"],
+"bridge / wheelhouse":["The captain is on the ___.","bridge / wheelhouse"],
+"mast":["The radar is on the ___.","mast"],
+"rudder":["The ___ turns the ship.","rudder"],
+"hull":["The ___ is the main body of the ship.","hull"],
+"get up":["I ___ at 5:20 every day.","get up"],
+"get on":["We ___ the bus at the station.","get on"],
+"get off":["___ the bus at the next stop.","get off"],
+"get along":["I ___ well with my team.","get along"],
+"get over":["It took him a month to ___ the flu.","get over"],
+"get by":["I can ___ with my English at work.","get by"],
+"get away with":["You won't ___ this!","get away with"],
+"get tired":["I ___ after a long shift.","get tired"],
+"get dark":["In winter it starts to ___ at four.","get dark"],
+"get better":["Your English will ___ every day.","get better"],
+"get ready":["___, we leave in five minutes.","get ready"],
+"get lost":["Take a map so you don't ___.","get lost"],
+"get wet":["Take an umbrella or you'll ___.","get wet"],
+"get a job":["He wants to ___ at the shipyard.","get a job"],
+"get permission":["You need to ___ to enter this area.","get permission"],
+"get to work":["How do you ___? By bike.","get to work"],
+"get home":["I usually ___ at about six.","get home"],
+"get to know":["I want to ___ my new colleagues.","get to know"],
+"get married":["They want to ___ next summer.","get married"],
+"get injured":["Wear a helmet so you don't ___.","get injured"],
+"get paid":["We ___ every two weeks.","get paid"],
+"get started":["Let's ___ with the welding.","get started"],
+"get some rest":["You look tired, ___.","get some rest"],
+"get in touch":["I'll ___ with you tomorrow.","get in touch"],
+"get rid of":["We need to ___ this old pipe.","get rid of"],
+"get used to":["It's hard to ___ the cold weather.","get used to"],
+"get the point":["I don't ___. Can you explain again?","get the point"],
+"get a move on":["___, the bus is leaving!","get a move on"]
+};
+
+function parse(raw, deck){
+  const out=[]; let sec='';
+  raw.split('\n').forEach(l=>{
+    l=l.trim(); if(!l) return;
+    if(l[0]==='#'){sec=l.slice(1);return;}
+    const [en,ru]=l.split('|');
+    out.push({id:deck+':'+en,deck,sec,en,ru,s:SENT[en]||null});
+  });
+  return out;
+}
+const WORDS=[...parse(RAW_C,'c'),...parse(RAW_P,'p'),...parse(RAW_G,'g')];
+const BYID={}; WORDS.forEach(w=>BYID[w.id]=w);
+
+/* ===================== УТИЛИТЫ ===================== */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const MEM={};
+const store={
+  get(k,d){ if(k in MEM) return MEM[k]; try{const v=localStorage.getItem(k); if(v){MEM[k]=JSON.parse(v); return MEM[k];}}catch(e){} return d; },
+  set(k,v){ MEM[k]=v; try{localStorage.setItem(k,JSON.stringify(v));}catch(e){} Sync.touch(k); }
+};
+/* Прогресс сохраняется в аккаунте Claude (db), браузер — запасной вариант */
+const Sync={doc:null,keys:['vprog','vbest'],timer:null,busy:false,again:false,
+  touch(k){ if(!this.doc||!this.keys.includes(k)) return; clearTimeout(this.timer); this.timer=setTimeout(()=>this.save(),1200); },
+  async save(){
+    if(!this.doc) return; if(this.busy){this.again=true;return;} this.busy=true;
+    const o={}; this.keys.forEach(k=>{ if(k in MEM) o[k]=MEM[k]; });
+    try{ await this.doc.set({json:JSON.stringify(o),t:Date.now()}); }
+    catch(e){ if(e&&e.code==='unavailable'){ setTimeout(()=>this.touch('vprog'),3000); } else if(e&&(e.code==='invalid_argument'||e.code==='revoked'||e.code==='not_granted')){ this.doc=null; } }
+    this.busy=false; if(this.again){this.again=false;this.save();}
+  },
+  async init(){
+    try{
+      if(!window.claude||!window.claude.use) return;
+      const db=await window.claude.use('db'); if(!db) return;
+      const u=await window.claude.use('user'); if(!u) return;
+      const id=await u.id(); if(!id) return;
+      const doc=db.doc('data/users/'+id+'/state');
+      const snap=await Promise.race([doc.get(), new Promise(r=>setTimeout(()=>r(null),10000))]);
+      if(!snap) return;
+      this.doc=doc;
+      let remote={}; if(snap.exists){ try{ remote=JSON.parse((snap.data()||{}).json||'{}'); }catch(e){} }
+      const lp=store.get('vprog',null)||{}; const rp=remote.vprog||{}; let changed=false;
+      for(const w in rp){ const a=lp[w], b=rp[w];
+        if(!a){ lp[w]=b; continue; }
+        const m=!!(a.m||b.m), e=Math.max(a.e||0,b.e||0); if(m!==a.m||e!==a.e){ a.m=m; a.e=e; } }
+      for(const w in lp){ if(!rp[w]||rp[w].m!==lp[w].m||(rp[w].e||0)!==(lp[w].e||0)) changed=true; }
+      MEM.vprog=lp; try{localStorage.setItem('vprog',JSON.stringify(lp));}catch(e){}
+      const lb=store.get('vbest',null), rb=remote.vbest;
+      if(rb!=null){ const b=lb==null?rb:Math.min(lb,rb); MEM.vbest=b; if(b!==rb) changed=true; } else if(lb!=null) changed=true;
+      if(changed) this.save();
+      if(typeof renderFilters==='function') renderFilters();
+      if(mode==='learn' && document.querySelector('#go')) Learn.setup();
+    }catch(e){}
+  }
+};
+function norm(s){
+  return String(s).toLowerCase().replace(/ё/g,'е').replace(/\([^)]*\)/g,' ')
+    .replace(/[.,!?;:'’"«»—–\-]/g,' ').replace(/\s+/g,' ').trim().replace(/^to /,'');
+}
+function variants(str){
+  const set=new Set();
+  const base=String(str).replace(/\([^)]*\)/g,' ');
+  base.split(/[\/,;]/).forEach(p=>{const n=norm(p);if(n)set.add(n);});
+  set.add(norm(base.replace(/[\/,;]/g,' ')));
+  return set;
+}
+function lev(a,b){
+  const m=a.length,n=b.length; if(Math.abs(m-n)>2) return 9;
+  let prev=Array.from({length:n+1},(_,i)=>i);
+  for(let i=1;i<=m;i++){const cur=[i];for(let j=1;j<=n;j++){cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1));}prev=cur;}
+  return prev[n];
+}
+function check(input,target){
+  const v=variants(target); const n=norm(input);
+  if(!n) return 'no';
+  if(v.has(n)) return 'ok';
+  const parts=input.split(/[\/,;]/).map(norm).filter(Boolean);
+  if(parts.length>1 && parts.every(p=>v.has(p))) return 'ok';
+  for(const t of v){const d=lev(n,t); if((t.length>=5&&d<=1)||(t.length>=10&&d<=2)) return 'almost';}
+  return 'no';
+}
+function overlap(a,b){
+  if(a.id===b.id) return true;
+  const ra=variants(a.ru), rb=variants(b.ru); for(const x of ra) if(rb.has(x)) return true;
+  const ea=variants(a.en), eb=variants(b.en); for(const x of ea) if(eb.has(x)) return true;
+  return false;
+}
+function distractors(w,pool,n){
+  let c=shuffle(pool.filter(x=>!overlap(w,x)));
+  const picked=[];
+  for(const x of c){ if(picked.length>=n) break; if(picked.every(p=>!overlap(p,x))) picked.push(x); }
+  if(picked.length<n){ for(const x of shuffle(WORDS.filter(x=>x.deck===w.deck))){ if(picked.length>=n) break; if(!overlap(w,x)&&picked.every(p=>!overlap(p,x))) picked.push(x);} }
+  return picked;
+}
+const clean=s=>s.replace(/\s*\([^)]*\)/g,'').trim();
+const canSpeak='speechSynthesis' in window;
+function say(t){ if(!canSpeak) return; try{const u=new SpeechSynthesisUtterance(t.replace(/\//g,', ').replace(/___/g,'blank'));u.lang='en-GB';u.rate=.95;speechSynthesis.cancel();speechSynthesis.speak(u);}catch(e){} }
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const spkBtn=t=>canSpeak?`<button class="say" data-say="${esc(t)}" aria-label="Произношение">${SPK}</button>`:'';
+
+/* ===================== ФИЛЬТР ===================== */
+const F=store.get('vf',{deck:'all',sec:'all'}); F.sec='all';
+function sections(){const s=[];WORDS.forEach(w=>{if((F.deck==='all'||w.deck===F.deck)&&!s.includes(w.sec))s.push(w.sec);});return s;}
+function getList(){return WORDS.filter(w=>(F.deck==='all'||w.deck===F.deck)&&(F.sec==='all'||w.sec===F.sec));}
+function renderFilters(){
+  $('#deckSel').value=F.deck;
+  const L=getList(), P=prog(); const m=L.filter(w=>P[w.id]&&P[w.id].m).length;
+  $('#count').textContent=`${L.length} слов · выучено ${m}`;
+}
+$('#deckSel').onchange=e=>{F.deck=e.target.value;F.sec='all';store.set('vf',F);renderFilters();resetMode();};
+
+/* ===================== НАВИГАЦИЯ ===================== */
+const MODES=['cards','test','match','learn'];
+let mode='cards';
+function go(m){ if(!MODES.includes(m)) m='cards'; mode=m;
+  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.m===m));
+  if(location.hash!=='#'+m){try{history.replaceState(null,'','#'+m);}catch(e){}}
+  resetMode(); window.scrollTo(0,0);
+}
+function resetMode(){ ({cards:Cards.start,test:Test.setup,match:Match.start,learn:Learn.setup})[mode](); }
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>go(b.dataset.m));
+window.addEventListener('hashchange',()=>{const m=location.hash.slice(1); if(m!==mode) go(m);});
+document.addEventListener('click',e=>{const b=e.target.closest('[data-say]'); if(b){e.stopPropagation();say(b.dataset.say);}},true);
+const V=()=>$('#view');
+
+/* ===================== 1. КАРТОЧКИ ===================== */
+const Cards={list:[],i:0,front:store.get('vfront','en'),
+  start(){Cards.list=getList();Cards.i=0;Cards.render();},
+  render(){
+    const L=Cards.list; if(!L.length){V().innerHTML='<p class="muted center">Нет слов в этом разделе.</p>';return;}
+    const w=L[Cards.i]; const f=Cards.front==='en';
+    const a=f?w.en:w.ru, b=f?w.ru:w.en;
+    V().innerHTML=`
+      <div class="seg" style="margin-bottom:12px"><button data-f="en" class="${f?'on':''}">Сначала English</button><button data-f="ru" class="${!f?'on':''}">Сначала русский</button></div>
+      <div class="prog"><div style="width:${(Cards.i+1)/L.length*100}%"></div></div>
+      <div class="fc" id="fc"><div class="fc-in">
+        <div class="face"><span class="lab">${esc(w.sec)}</span>${f?spkBtn(w.en):''}<div class="big">${esc(a)}</div><span class="hint">нажмите, чтобы перевернуть</span></div>
+        <div class="face back"><span class="lab">${esc(w.sec)}</span>${!f?spkBtn(w.en):''}<div class="big">${esc(b)}</div>${w.s?`<div class="small muted" style="margin-top:14px">${esc(w.s[0].replace('___',w.s[1].split('/')[0].trim()))}</div>`:''}</div>
+      </div></div>
+      <div class="row"><button class="btn" id="prev" ${Cards.i===0?'disabled':''}>← Назад</button><div class="grow center muted small">${Cards.i+1} / ${L.length}</div><button class="btn primary" id="next">${Cards.i===L.length-1?'Сначала':'Далее →'}</button></div>
+      <div class="row mt"><button class="btn ghost grow" id="shuf">Перемешать</button><button class="btn ghost grow" id="order">По порядку</button></div>`;
+    const fc=$('#fc'); fc.onclick=()=>fc.classList.toggle('flip');
+    $('#prev').onclick=()=>{Cards.i--;Cards.render();};
+    $('#next').onclick=()=>{Cards.i=(Cards.i+1)%L.length;Cards.render();};
+    $('#shuf').onclick=()=>{Cards.list=shuffle(Cards.list);Cards.i=0;Cards.render();};
+    $('#order').onclick=()=>{Cards.start();};
+    document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{Cards.front=b.dataset.f;store.set('vfront',Cards.front);Cards.render();});
+    let x0=null; fc.addEventListener('touchstart',e=>{x0=e.touches[0].clientX;},{passive:true});
+    fc.addEventListener('touchend',e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;x0=null;
+      if(dx<-50){Cards.i=(Cards.i+1)%L.length;Cards.render();} else if(dx>50&&Cards.i>0){Cards.i--;Cards.render();}});
+  }
+};
+
+/* ===================== 2. ТЕСТ ===================== */
+const Test={n:store.get('vtn',10),dir:store.get('vtd','mix'),qs:[],i:0,score:0,wrong:[],
+  setup(){
+    const L=getList();
+    V().innerHTML=`<h2>Тест</h2><div class="panel">
+      <label class="lbl" style="margin-top:0">Количество вопросов</label>
+      <div class="seg" id="tn">${[10,20,30].map(n=>`<button data-n="${n}" class="${Test.n===n?'on':''}">${n}</button>`).join('')}</div>
+      <label class="lbl">Направление</label>
+      <div class="seg" id="td"><button data-d="mix" class="${Test.dir==='mix'?'on':''}">Смешанно</button><button data-d="en" class="${Test.dir==='en'?'on':''}">EN → RU</button><button data-d="ru" class="${Test.dir==='ru'?'on':''}">RU → EN</button></div>
+      <button class="btn primary mt" style="width:100%" id="go" ${L.length<4?'disabled':''}>Начать тест</button>
+      ${L.length<4?'<p class="small muted">Нужно минимум 4 слова — выберите раздел побольше.</p>':''}</div>`;
+    document.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{Test.n=+b.dataset.n;store.set('vtn',Test.n);Test.setup();});
+    document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{Test.dir=b.dataset.d;store.set('vtd',Test.dir);Test.setup();});
+    $('#go').onclick=Test.begin;
+  },
+  begin(){
+    const L=getList(); let picks=shuffle(L); while(picks.length<Test.n && L.length) picks=picks.concat(shuffle(L));
+    Test.qs=picks.slice(0,Math.min(Test.n,Math.max(L.length,Test.n))).map(w=>{
+      const d=Test.dir==='mix'?(Math.random()<.5?'en':'ru'):Test.dir;
+      return {w,d,opts:shuffle([w,...distractors(w,L,3)])};
+    });
+    Test.i=0;Test.score=0;Test.wrong=[];Test.q();
+  },
+  q(){
+    const Q=Test.qs[Test.i]; if(!Q) return Test.end();
+    const {w,d,opts}=Q; const pr=d==='en'?w.en:w.ru;
+    V().innerHTML=`<div class="row small muted"><span>Вопрос ${Test.i+1} из ${Test.qs.length}</span><span class="grow"></span><span>✓ ${Test.score}</span></div>
+      <div class="prog" style="margin-top:6px"><div style="width:${Test.i/Test.qs.length*100}%"></div></div>
+      <div class="prompt">${d==='en'?spkBtn(w.en):''}${esc(pr)}<span class="sub">${d==='en'?'выберите перевод':'выберите английский вариант'}</span></div>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(d==='en'?o.ru:o.en)}</button>`).join('')}</div><div id="tfb"></div>`;
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const o=opts[+b.dataset.k]; const ok=o.id===w.id;
+      document.querySelectorAll('.opt').forEach(x=>{x.disabled=true; if(opts[+x.dataset.k].id===w.id)x.classList.add('ok');});
+      if(ok){Test.score++; setTimeout(()=>{Test.i++;Test.q();},700);}
+      else{b.classList.add('bad');Test.wrong.push(w);
+        $('#tfb').innerHTML=`<button class="btn primary mt" style="width:100%" id="tn2">Далее</button>`;
+        $('#tn2').onclick=()=>{Test.i++;Test.q();};}
+    });
+  },
+  end(){
+    const pct=Math.round(Test.score/Test.qs.length*100);
+    V().innerHTML=`<h2>Результат</h2><div class="stat"><div><b>${Test.score}/${Test.qs.length}</b><span>правильно</span></div><div><b>${pct}%</b><span>точность</span></div></div>
+      ${Test.wrong.length?`<div class="panel"><b>Ошибки</b><ul class="list">${Test.wrong.map(w=>`<li><b>${esc(w.en)}</b> — ${esc(w.ru)}</li>`).join('')}</ul></div>`:'<p class="center">Без ошибок 👍</p>'}
+      <div class="row mt"><button class="btn grow" id="set">Настройки</button><button class="btn primary grow" id="again">Ещё раз</button></div>`;
+    $('#again').onclick=Test.begin; $('#set').onclick=Test.setup;
+  }
+};
+
+/* ===================== 3. ПАРЫ ===================== */
+const Match={tiles:[],sel:null,left:0,miss:0,t0:0,timer:null,
+  start(){
+    clearInterval(Match.timer);
+    const L=getList(); const picked=[];
+    for(const w of shuffle(L)){ if(picked.length>=6) break; if(picked.every(p=>!overlap(p,w))) picked.push(w); }
+    if(picked.length<3){V().innerHTML='<p class="muted center">Мало слов для игры — выберите раздел побольше.</p>';return;}
+    Match.tiles=shuffle(picked.flatMap(w=>[{w,side:'en',t:clean(w.en)},{w,side:'ru',t:clean(w.ru)}]));
+    Match.sel=null;Match.left=picked.length;Match.miss=0;Match.t0=Date.now();
+    V().innerHTML=`<div class="row small muted" style="margin-bottom:10px"><span>Соедините слово с переводом</span><span class="grow"></span><span id="mt">0.0 с</span><span>· ошибок <b id="mm">0</b></span></div>
+      <div class="grid">${Match.tiles.map((x,i)=>`<button class="tile ${x.side}" data-i="${i}">${esc(x.t)}</button>`).join('')}</div>`;
+    Match.timer=setInterval(()=>{const e=$('#mt'); if(e) e.textContent=((Date.now()-Match.t0)/1000).toFixed(1)+' с'; else clearInterval(Match.timer);},100);
+    document.querySelectorAll('.tile').forEach(b=>b.onclick=()=>Match.tap(b));
+  },
+  tap(b){
+    const i=+b.dataset.i, x=Match.tiles[i];
+    if(Match.sel===null){Match.sel=i;b.classList.add('sel');return;}
+    if(Match.sel===i){b.classList.remove('sel');Match.sel=null;return;}
+    const pb=document.querySelector(`.tile[data-i="${Match.sel}"]`), px=Match.tiles[Match.sel];
+    if(px.side===x.side){pb.classList.remove('sel');Match.sel=i;b.classList.add('sel');return;}
+    Match.sel=null; pb.classList.remove('sel');
+    if(px.w.id===x.w.id){
+      if(x.side==='en') say(x.w.en); else say(px.w.en);
+      [pb,b].forEach(e=>{e.classList.add('ok');setTimeout(()=>e.classList.add('gone'),280);});
+      Match.left--; if(!Match.left) setTimeout(Match.end,500);
+    } else {
+      Match.miss++; $('#mm').textContent=Match.miss;
+      [pb,b].forEach(e=>{e.classList.add('bad');setTimeout(()=>e.classList.remove('bad'),450);});
+    }
+  },
+  end(){
+    clearInterval(Match.timer); const s=((Date.now()-Match.t0)/1000).toFixed(1);
+    const best=store.get('vbest',null); const isBest=!best||+s<best; if(isBest) store.set('vbest',+s);
+    V().innerHTML=`<h2>Готово!</h2><div class="stat"><div><b>${s} с</b><span>время</span></div><div><b>${Match.miss}</b><span>ошибок</span></div><div><b>${isBest?s:best} с</b><span>рекорд</span></div></div>
+      <button class="btn primary" style="width:100%" id="again">Следующий раунд</button>`;
+    $('#again').onclick=Match.start;
+  }
+};
+
+/* ===================== 4. УЧИТЬ (как Learn в Quizlet) ===================== */
+function prog(){return store.get('vprog',{});}
+function saveProg(P){store.set('vprog',P);}
+const Learn={size:7,write:store.get('vlw','en'),st:{},queue:[],round:[],cur:null,P:{},corr:0,errs:0,
+  setup(){
+    const L=getList(), P=prog();
+    const m=L.filter(w=>P[w.id]&&P[w.id].m).length, hard=L.filter(w=>P[w.id]&&!P[w.id].m&&P[w.id].e>0).length;
+    V().innerHTML=`<h2>Учить</h2>
+      <div class="stat"><div><b>${m}</b><span>выучено</span></div><div><b>${hard}</b><span>сложные</span></div><div><b>${L.length-m}</b><span>осталось</span></div></div>
+      <div class="prog"><div style="width:${L.length?m/L.length*100:0}%"></div></div>
+      <div class="panel mt">
+        <p class="small muted" style="margin-top:0">Слова идут порциями по 7. Сначала выбор из вариантов, потом нужно написать ответ самому или вставить слово в предложение. Ошибки возвращаются, пока не ответите правильно.</p>
+        <label class="lbl">Когда пишу ответ</label>
+        <div class="seg"><button data-w="en" class="${Learn.write==='en'?'on':''}">По-английски</button><button data-w="ru" class="${Learn.write==='ru'?'on':''}">По-русски</button><button data-w="mix" class="${Learn.write==='mix'?'on':''}">Оба</button></div>
+        <button class="btn primary mt" style="width:100%" id="go" ${L.length-m===0||L.length<4?'disabled':''}>${m?'Продолжить':'Начать'}</button>
+        ${L.length&&L.length-m===0?'<p class="center">Все слова этого раздела выучены 🎉</p>':''}
+        <button class="btn ghost mt small" style="width:100%" id="reset">Сбросить прогресс этого раздела</button>
+        <div id="rc"></div>
+      </div>`;
+    document.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{Learn.write=b.dataset.w;store.set('vlw',Learn.write);Learn.setup();});
+    $('#go').onclick=Learn.startRound;
+    $('#reset').onclick=()=>{$('#rc').innerHTML=`<div class="row mt"><span class="small grow">Точно сбросить?</span><button class="btn small" id="rn">Нет</button><button class="btn small primary" id="ry">Да</button></div>`;
+      $('#rn').onclick=()=>{$('#rc').innerHTML='';};
+      $('#ry').onclick=()=>{const P=prog(); getList().forEach(w=>delete P[w.id]); saveProg(P); renderFilters(); Learn.setup();};};
+  },
+  startRound(){
+    const L=getList(); Learn.P=prog(); const P=Learn.P;
+    const rest=L.filter(w=>!(P[w.id]&&P[w.id].m));
+    const hard=shuffle(rest.filter(w=>P[w.id]&&P[w.id].e>0)), fresh=shuffle(rest.filter(w=>!(P[w.id]&&P[w.id].e>0)));
+    Learn.round=[...hard,...fresh].slice(0,Learn.size);
+    Learn.st={}; Learn.round.forEach(w=>Learn.st[w.id]=0);
+    Learn.queue=shuffle(Learn.round.map(w=>w.id)); Learn.corr=0; Learn.errs=0;
+    Learn.next();
+  },
+  bar(){const tot=Learn.round.length*2, s=Object.values(Learn.st).reduce((a,b)=>a+b,0);
+    return `<div class="row small muted"><span>Раунд: ${Learn.round.filter(w=>Learn.st[w.id]>=2).length} из ${Learn.round.length} выучено</span><span class="grow"></span><button class="btn ghost small" id="quit" style="padding:4px 8px">Выйти</button></div><div class="prog" style="margin-top:6px"><div style="width:${s/tot*100}%"></div></div>`;},
+  next(){
+    if(!Learn.queue.length) return Learn.summary();
+    const id=Learn.queue.shift(); const w=BYID[id]; const stg=Learn.st[id]; Learn.cur=w;
+    const pool=getList();
+    if(stg===0){
+      const types=['en','ru']; if(w.s) types.push('blank');
+      const t=types[Math.floor(Math.random()*types.length)];
+      Learn.mc(w,t,pool);
+    } else {
+      const types=[]; const wl=Learn.write==='mix'?(Math.random()<.5?'en':'ru'):Learn.write;
+      types.push('type-'+wl); if(w.s) types.push('typeblank');
+      const t=types[Math.floor(Math.random()*types.length)];
+      Learn.typed(w,t);
+    }
+  },
+  wire(){ const q=$('#quit'); if(q) q.onclick=Learn.setup; },
+  mc(w,t,pool){
+    const opts=shuffle([w,...distractors(w,pool,3)]);
+    let prompt, label, txt;
+    if(t==='en'){prompt=`${spkBtn(w.en)}${esc(w.en)}<span class="sub">выберите перевод</span>`;txt=o=>o.ru;label='Выбор ответа';}
+    else if(t==='ru'){prompt=`${esc(w.ru)}<span class="sub">выберите английский вариант</span>`;txt=o=>o.en;label='Выбор ответа';}
+    else {prompt=`<span class="sent">${esc(w.s[0])}</span><span class="sub">Подсказка: ${esc(w.ru)}</span>`;txt=o=>o.s?o.s[1].split('/')[0].trim():o.en;label='Вставьте пропущенное слово';}
+    V().innerHTML=`${Learn.bar()}<div class="prompt"><span class="tag">${label}</span><br>${prompt}</div>
+      <div class="opts">${opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(txt(o))}</button>`).join('')}</div><div id="lfb"></div>`;
+    Learn.wire();
+    document.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+      const ok=opts[+b.dataset.k].id===w.id;
+      document.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(opts[+x.dataset.k].id===w.id)x.classList.add('ok');});
+      if(!ok) b.classList.add('bad');
+      Learn.result(ok,ok?null:`Правильно: <b>${esc(w.en)}</b> — ${esc(w.ru)}`);
+    });
+  },
+  typed(w,t){
+    let prompt,label,target,ph;
+    if(t==='type-en'){prompt=esc(w.ru);label='Напишите по-английски';target=w.en;ph='English…';}
+    else if(t==='type-ru'){prompt=`${spkBtn(w.en)}${esc(w.en)}`;label='Напишите перевод';target=w.ru;ph='По-русски…';}
+    else {prompt=`<span class="sent">${esc(w.s[0])}</span><span class="sub">Подсказка: ${esc(w.ru)}</span>`;label='Впишите пропущенное слово';target=w.s[1];ph='Пропущенное слово…';}
+    V().innerHTML=`${Learn.bar()}<div class="prompt"><span class="tag">${label}</span><br>${prompt}</div>
+      <form id="tf"><input class="ans" id="ans" placeholder="${ph}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <div class="row mt"><button type="button" class="btn grow" id="dk">Не знаю</button><button class="btn primary grow">Проверить</button></div></form><div id="lfb"></div>`;
+    Learn.wire();
+    const inp=$('#ans'); setTimeout(()=>inp.focus(),50);
+    const show=t==='typeblank'?target.split('/')[0].trim():target;
+    const done=(val)=>{
+      $('#tf').querySelectorAll('button,input').forEach(e=>e.disabled=true);
+      const r=val===null?'no':check(val,target);
+      if(r==='ok') Learn.result(true);
+      else if(r==='almost') Learn.result(true,null,`Почти! Правильно пишется: <b>${esc(show)}</b>`);
+      else Learn.result(false,`${val?`Ваш ответ: ${esc(val)}<br>`:''}Правильно: <b>${esc(show)}</b>${t!=='type-ru'?` — ${esc(w.ru)}`:''}`,!!val);
+    };
+    $('#tf').onsubmit=e=>{e.preventDefault(); if(!inp.value.trim()) return; done(inp.value);};
+    $('#dk').onclick=()=>done(null);
+  },
+  result(ok,badHtml,okNote,canOverride){
+    const w=Learn.cur, id=w.id, P=Learn.P; P[id]=P[id]||{m:false,e:0};
+    const apply=(good)=>{
+      if(good){Learn.corr++; Learn.st[id]++; if(Learn.st[id]>=2){P[id].m=true;} else Learn.queue.splice(Math.min(Learn.queue.length,2+Math.floor(Math.random()*3)),0,id);}
+      else{Learn.errs++; P[id].e++; Learn.st[id]=0; Learn.queue.splice(Math.min(Learn.queue.length,2),0,id);}
+      saveProg(P);
+    };
+    if(typeof okNote==='boolean'){canOverride=okNote;okNote=null;}
+    if(ok){ apply(true); say(w.en);
+      $('#lfb').innerHTML=`<div class="fb ok">${okNote||'Верно!'}</div>`;
+      setTimeout(Learn.next, okNote?1600:800);
+    } else {
+      $('#lfb').innerHTML=`<div class="fb bad">${badHtml}</div>
+        <div class="row mt">${canOverride?'<button class="btn grow" id="ovr">Я был прав</button>':''}<button class="btn primary grow" id="nx">Далее</button></div>`;
+      $('#nx').onclick=()=>{apply(false);Learn.next();};
+      if(canOverride) $('#ovr').onclick=()=>{apply(true);Learn.next();};
+      setTimeout(()=>{const n=$('#nx'); if(n) n.focus();},50);
+    }
+  },
+  summary(){
+    renderFilters();
+    const L=getList(), P=prog(); const left=L.filter(w=>!(P[w.id]&&P[w.id].m)).length;
+    V().innerHTML=`<h2>Раунд пройден</h2>
+      <div class="stat"><div><b>${Learn.round.length}</b><span>слов выучено</span></div><div><b>${Learn.errs}</b><span>ошибок</span></div><div><b>${left}</b><span>осталось</span></div></div>
+      <div class="panel"><ul class="list">${Learn.round.map(w=>`<li><b>${esc(w.en)}</b> — ${esc(w.ru)}</li>`).join('')}</ul></div>
+      <div class="row mt"><button class="btn grow" id="back">Меню</button><button class="btn primary grow" id="more" ${left?'':'disabled'}>Следующие 7</button></div>`;
+    $('#back').onclick=Learn.setup; $('#more').onclick=Learn.startRound;
+  }
+};
+
+/* ===================== СТАРТ ===================== */
+renderFilters();
+go(location.hash.slice(1)||store.get('vmode','cards'));
+Sync.init();
+window.addEventListener('beforeunload',()=>store.set('vmode',mode));
+</script>
+</body>
+</html>

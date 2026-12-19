@@ -155,17 +155,18 @@ const Words = {
         <b>Добавить списком или файлом</b>
         <p class="small muted" style="margin:0">По одному слову в строке: <code>get up — вставать</code>, <code>get up - вставать</code>, <code>get up | вставать</code> или <code>get up вставать</code>. Файл .txt, .csv или .json (в формате slovarik_words.json: наборы, разделы и примеры сохранятся).</p>
         <textarea class="ans sm" id="wtxt" rows="5" placeholder="word — слово&#10;another word — другое слово" autocapitalize="off" spellcheck="false">${esc(Words.draft)}</textarea>
-        <div class="row"><button class="btn grow" id="wfile">Загрузить файл</button><button class="btn primary grow" id="wparse">Разобрать</button></div>
+        <div class="row"><button class="btn grow" id="wfile">Файл со словами</button><button class="btn primary grow" id="wparse">Разобрать</button></div>
         <input type="file" id="wfilein" accept=".txt,.csv,.json,text/plain,text/csv,application/json" hidden>
       </div>
       <div class="panel stack mt">
         <b>Из фото, PDF или текста — через ИИ</b>
-        ${key ? `
-          <p class="small muted" style="margin:0">ИИ прочитает до нескольких десятков фото (в том числе рукописных) или PDF и предложит список слов. Вы проверите его перед добавлением. Каждый запрос платный (оплата с вашего ключа API).</p>
-          <button class="btn primary" style="width:100%" id="aifiles">Выбрать фото или PDF</button>
-          <input type="file" id="aifilein" accept="image/*,application/pdf,.pdf" multiple hidden>
-          <button class="btn" style="width:100%" id="aitext" ${Words.draft.trim() ? '' : 'disabled'}>Разобрать текст из поля выше через ИИ</button>`
-        : `<p class="small muted" style="margin:0">Нужен ключ API Claude: console.anthropic.com → API keys. Оплата отдельная, не входит в подписку Claude — поставьте лимит расходов. Ключ хранится только на этом устройстве и не попадает в экспорт.</p>`}
+        <p class="small muted" style="margin:0">ИИ прочитает фото (в том числе рукописные) или PDF и предложит список слов. Вы проверите его перед добавлением. Каждый запрос платный (оплата с вашего ключа API).</p>
+        ${key ? '' : '<div class="note bad" style="margin:0">Сначала введите ключ API: нажмите «Ввести ключ» ниже. Ключ берут на console.anthropic.com → API keys; оплата отдельная, не входит в подписку Claude. Ключ хранится только на этом устройстве и не попадает в экспорт.</div>'}
+        <button class="btn primary" style="width:100%" id="aiphotos">📷 Фото из галереи</button>
+        <input type="file" id="aiphotoin" accept="image/*" multiple hidden>
+        <button class="btn" style="width:100%" id="aipdf">📄 PDF из «Файлов»</button>
+        <input type="file" id="aipdfin" accept="application/pdf,.pdf" multiple hidden>
+        <button class="btn" style="width:100%" id="aitext" ${Words.draft.trim() ? '' : 'disabled'}>Разобрать текст из поля выше через ИИ</button>
         <details ${key ? '' : 'open'}><summary class="small muted" style="cursor:pointer">${key ? 'Ключ и модель' : 'Ввести ключ'}</summary>
           <div class="stack" style="margin-top:10px">
             <input class="ans sm" id="akey" type="password" placeholder="${key ? 'Ключ сохранён (••••' + esc(key.slice(-4)) + ')' : 'sk-ant-…'}" autocomplete="off" autocapitalize="off" spellcheck="false">
@@ -225,9 +226,15 @@ const Words = {
     on('wfile', () => $('#wfilein').click());
     $('#wfilein').onchange = async e => { const f = e.target.files[0]; if (!f) return; Words.draft = (await f.text()).replace(/^\uFEFF/, ''); Words.msg = { kind: 'note', text: `Файл «${f.name}» загружен. Нажмите «Разобрать».` }; Words.render(); };
     // ИИ
-    on('aifiles', () => $('#aifilein').click());
-    const fin = $('#aifilein'); if (fin) fin.onchange = e => { const fs = [...e.target.files]; if (fs.length) Words.runAI(fs, ''); };
-    on('aitext', () => { Words.draft = $('#wtxt').value; Words.runAI([], Words.draft); });
+    const needKey = () => {
+      if (LLM.getKey()) return false;
+      const d = document.querySelector('details'); if (d) { d.open = true; d.scrollIntoView({ block: 'center' }); const k = $('#akey'); if (k) k.focus(); }
+      return true;
+    };
+    on('aiphotos', () => { if (!needKey()) $('#aiphotoin').click(); });
+    on('aipdf', () => { if (!needKey()) $('#aipdfin').click(); });
+    ['aiphotoin', 'aipdfin'].forEach(id => { const el = $('#' + id); el.onchange = e => { const fs = [...e.target.files]; if (fs.length) { Words.draft = $('#wtxt').value; Words.runAI(fs, ''); } }; });
+    on('aitext', () => { if (needKey()) return; Words.draft = $('#wtxt').value; Words.runAI([], Words.draft); });
     on('asave', () => {
       const k = $('#akey').value.trim(); if (k) LLM.setKey(k); LLM.setModel($('#amodel').value);
       Words.msg = { kind: 'ok', text: 'Сохранено.' }; Words.draft = $('#wtxt').value; Words.render();

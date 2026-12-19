@@ -1,7 +1,7 @@
 /* Service worker: офлайн-работа после первой загрузки.
    Стратегия: отдаём из кэша сразу, параллельно обновляем кэш из сети
    (новая версия появится при следующем открытии). */
-const CACHE = 'slovarik-v3';
+const CACHE = 'slovarik-v4';
 const SHELL = ['./', 'index.html', 'style.css', 'app.js', 'llm.js', 'words.js', 'slovarik_words.json', 'manifest.webmanifest',
   'icons/icon.svg', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/icon-maskable-512.png', 'icons/apple-touch-icon.png'];
 

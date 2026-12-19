@@ -20,6 +20,9 @@
 <header>
   <div class="filters">
     <select id="deckSel" aria-label="Набор"></select>
+    <button class="iconbtn" id="wordsBtn" aria-label="Мои слова: добавить" title="Мои слова: добавить">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
     <button class="iconbtn" id="dataBtn" aria-label="Прогресс: экспорт и импорт" title="Прогресс: экспорт и импорт">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>
     </button>
@@ -33,6 +36,8 @@
   <button data-m="match"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Пары</button>
   <button data-m="learn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l9 5-9 5-9-5 9-5z"/><path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5"/></svg>Учить</button>
 </nav>
+<script src="llm.js"></script>
+<script src="words.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

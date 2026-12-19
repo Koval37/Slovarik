@@ -91,3 +91,8 @@ label.lbl{display:block;font-size:13px;color:var(--muted);margin:14px 0 6px}
 .btn{touch-action:manipulation}
 main{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 
+input.ans.sm,textarea.ans.sm{font-size:16px;padding:11px 12px}
+textarea.ans{width:100%;font:inherit;font-size:16px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--text);outline:none;resize:vertical}
+code{background:var(--accent-soft);border-radius:6px;padding:1px 5px;font-size:13px}
+.list li.row{align-items:center}
+.note:not(.ok):not(.bad){background:var(--accent-soft)}

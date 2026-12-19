@@ -26,16 +26,36 @@ const store = {
 function prog() { let p = store.get('vprog', null); if (!p || typeof p !== 'object') { p = {}; MEM.vprog = p; } return p; }
 function saveProg(P) { store.set('vprog', P); }
 
+const F = { deck: 'all' };
+
 /* ===================== ДАННЫЕ ===================== */
-let DECKS = [], WORDS = [], BYID = {};
+let DECKS = [], WORDS = [], BYID = {}, BASE_DECKS = [], BASE_WORDS = [];
 function loadData(json) {
-  DECKS = json.decks.map(d => ({ id: d.id, name: d.name }));
-  WORDS = []; BYID = {};
+  BASE_DECKS = json.decks.map(d => ({ id: d.id, name: d.name }));
+  BASE_WORDS = [];
   for (const d of json.decks) for (const s of d.sections) for (const w of s.words) {
-    const x = { id: w.id, deck: d.id, sec: s.name, en: w.en, ru: w.ru,
-      s: w.example ? [w.example.sentence, w.example.answer] : null };
-    WORDS.push(x); BYID[x.id] = x;
+    BASE_WORDS.push({ id: w.id, deck: d.id, sec: s.name, en: w.en, ru: w.ru,
+      s: w.example ? [w.example.sentence, w.example.answer] : null });
   }
+  rebuildWords();
+}
+/* Слова из JSON + свои слова («Мои слова», id вида u:word). */
+function rebuildWords() {
+  const raw = Words.list().filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string');
+  const mine = raw.map(w => ({
+    id: Words.idOf(w), deck: w.set ? 'set:' + w.set : 'user', sec: w.sec || w.set || 'Мои слова', en: w.en, ru: w.ru,
+    s: Array.isArray(w.ex) && w.ex.length === 2 && w.ex[0] && w.ex[1] ? w.ex : null }));
+  const sets = [...new Set(raw.filter(w => w.set).map(w => w.set))];
+  const hasPlain = raw.some(w => !w.set);
+  DECKS = [...BASE_DECKS, ...(hasPlain || !raw.length ? [{ id: 'user', name: 'Мои слова' }] : []), ...sets.map(n => ({ id: 'set:' + n, name: n }))];
+  WORDS = [...BASE_WORDS, ...mine]; BYID = {};
+  WORDS.forEach(x => { BYID[x.id] = x; });
+  if (!DECKS.some(d => d.id === F.deck)) F.deck = 'all';
+}
+function fillDeckSelect() {
+  const sel = $('#deckSel');
+  sel.innerHTML = '<option value="all">Все слова</option>' + DECKS.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
+  sel.value = F.deck;
 }
 
 /* ===================== ПРОВЕРКА ОТВЕТОВ (ТЗ, раздел 8) ===================== */
@@ -108,7 +128,6 @@ const spkBtn = t => canSpeak ? `<button class="say" data-say="${esc(t)}" aria-la
 document.addEventListener('click', e => { const b = e.target.closest('[data-say]'); if (b) { e.stopPropagation(); say(b.dataset.say); } }, true);
 
 /* ===================== ФИЛЬТР ===================== */
-const F = { deck: 'all' };
 function getList() { return WORDS.filter(w => F.deck === 'all' || w.deck === F.deck); }
 function renderFilters() {
   $('#deckSel').value = F.deck;
@@ -120,7 +139,7 @@ function renderFilters() {
 const MODES = ['cards', 'test', 'match', 'learn'];
 let mode = 'cards';
 function go(m) {
-  if (!MODES.includes(m) && m !== 'data') m = 'cards';
+  if (!MODES.includes(m) && !['data', 'words'].includes(m)) m = 'cards';
   mode = m;
   document.querySelectorAll('nav button').forEach(b => b.classList.toggle('on', b.dataset.m === m));
   if (MODES.includes(m)) store.set('vmode', m);
@@ -129,15 +148,20 @@ function go(m) {
 }
 function resetMode() {
   clearTimers();
-  ({ cards: Cards.start, test: Test.setup, match: Match.start, learn: Learn.setup, data: Data.render })[mode]();
+  ({ cards: Cards.start, test: Test.setup, match: Match.start, learn: Learn.setup, data: Data.render, words: Words.render })[mode]();
 }
+
+function emptyHtml() {
+  return `<div class="panel center stack"><p style="margin:0">${WORDS.length ? 'В этом наборе нет слов.' : 'Пока нет слов.'}</p><p class="small muted" style="margin:0">Добавьте слова кнопкой «+» вверху или загрузите файл.</p><button class="btn primary" id="toWords">Добавить слова</button></div>`;
+}
+function wireEmpty() { const b = $('#toWords'); if (b) b.onclick = () => go('words'); }
 
 /* ===================== 1. КАРТОЧКИ ===================== */
 const Cards = {
   list: [], i: 0, front: 'en',
   start() { Cards.front = store.get('vfront', 'en'); Cards.list = getList(); Cards.i = 0; Cards.render(); },
   render() {
-    const L = Cards.list; if (!L.length) { V().innerHTML = '<p class="muted center">Нет слов в этом наборе.</p>'; return; }
+    const L = Cards.list; if (!L.length) { V().innerHTML = emptyHtml(); wireEmpty(); return; }
     const w = L[Cards.i], f = Cards.front === 'en';
     const a = f ? w.en : w.ru, b = f ? w.ru : w.en;
     V().innerHTML = `
@@ -224,7 +248,7 @@ const Match = {
     clearInterval(Match.timer);
     const L = getList(), picked = [];
     for (const w of shuffle(L)) { if (picked.length >= 6) break; if (picked.every(p => !overlap(p, w))) picked.push(w); }
-    if (picked.length < 3) { V().innerHTML = '<p class="muted center">Мало слов для игры — выберите набор побольше.</p>'; return; }
+    if (picked.length < 3) { V().innerHTML = '<p class="muted center">Мало слов для игры — нужно хотя бы 3 разных по смыслу.</p>' + (WORDS.length ? '' : emptyHtml()); wireEmpty(); return; }
     Match.tiles = shuffle(picked.flatMap(w => [{ w, side: 'en', t: clean(w.en) }, { w, side: 'ru', t: clean(w.ru) }]));
     Match.sel = null; Match.left = picked.length; Match.miss = 0; Match.t0 = Date.now();
     V().innerHTML = `<div class="row small muted" style="margin-bottom:10px"><span>Соедините слово с переводом</span><span class="grow"></span><span id="mt">0.0 с</span><span>· ошибок <b id="mm">0</b></span></div>
@@ -390,12 +414,19 @@ const Learn = {
 const Data = {
   msg: null,
   build() {
-    return { app: 'slovarik', format: 1, exported: new Date().toISOString(), vprog: prog(), vbest: store.get('vbest', null) };
+    return { app: 'slovarik', format: 1, exported: new Date().toISOString(), vprog: prog(), vbest: store.get('vbest', null), vcustom: Words.list() };
   },
   /* Слияние (ТЗ, п. 9): m — логическое ИЛИ, e — максимум, vbest — минимум. */
   merge(obj) {
-    const src = obj && typeof obj === 'object' ? (obj.vprog && typeof obj.vprog === 'object' ? obj.vprog : null) : null;
-    if (!src) throw new Error('В файле нет прогресса (поле vprog).');
+    const okObj = obj && typeof obj === 'object';
+    const src = okObj && obj.vprog && typeof obj.vprog === 'object' ? obj.vprog : null;
+    const custom = okObj && Array.isArray(obj.vcustom) ? obj.vcustom.filter(w => w && typeof w.en === 'string' && typeof w.ru === 'string' && w.en.trim() && w.ru.trim()).map(w => ({ en: w.en, ru: w.ru,
+      ...(typeof w.id === 'string' && w.id ? { id: w.id } : {}), ...(typeof w.set === 'string' && w.set ? { set: w.set } : {}),
+      ...(typeof w.sec === 'string' && w.sec ? { sec: w.sec } : {}),
+      ...(Array.isArray(w.ex) && w.ex.length === 2 && w.ex.every(x => typeof x === 'string' && x) ? { ex: w.ex } : {}) })) : [];
+    if (!src && !custom.length) throw new Error('в файле нет прогресса.');
+    const addedWords = Words.add(custom);
+    if (!src) return { n: 0, skipped: 0, unknown: 0, addedWords };
     const P = prog(); let n = 0, skipped = 0;
     for (const id of Object.keys(src)) {
       const r = src[id];
@@ -406,7 +437,7 @@ const Data = {
     saveProg(P);
     const rb = obj.vbest, lb = store.get('vbest', null);
     if (typeof rb === 'number' && rb > 0) store.set('vbest', lb == null ? rb : Math.min(lb, rb));
-    return { n, skipped, unknown: Object.keys(src).filter(id => !BYID[id]).length };
+    return { n, skipped, unknown: Object.keys(src).filter(id => !BYID[id]).length, addedWords };
   },
   async exportFile() {
     const text = JSON.stringify(Data.build(), null, 1);
@@ -428,7 +459,7 @@ const Data = {
     try {
       const r = Data.merge(JSON.parse(await file.text()));
       renderFilters();
-      Data.show('ok', `Импортировано слов: ${r.n}.` + (r.skipped ? ` Пропущено повреждённых записей: ${r.skipped}.` : '') + (r.unknown ? ` Не найдено в словаре: ${r.unknown} (сохранены).` : ''));
+      Data.show('ok', `Прогресс: записей ${r.n}.` + (r.addedWords ? ` Добавлено своих слов: ${r.addedWords}.` : '') + (r.skipped ? ` Пропущено повреждённых записей: ${r.skipped}.` : '') + (r.unknown ? ` Не найдено в словаре: ${r.unknown} (сохранены).` : ''));
     } catch (e) {
       const why = e instanceof SyntaxError ? 'это не файл прогресса (не JSON).' : (e && e.message ? e.message : 'неверный файл.');
       Data.show('bad', 'Не удалось импортировать: ' + why + ' Прогресс не изменён.');
@@ -466,14 +497,15 @@ async function start() {
     return;
   }
   const sel = $('#deckSel');
-  sel.innerHTML = '<option value="all">Все слова</option>' + DECKS.map(d => `<option value="${esc(d.id)}">${esc(d.name)}</option>`).join('');
   const saved = store.get('vf', null); if (saved && saved.deck && DECKS.some(d => d.id === saved.deck)) F.deck = saved.deck;
+  fillDeckSelect();
   sel.onchange = e => { F.deck = e.target.value; store.set('vf', { deck: F.deck }); renderFilters(); resetMode(); };
   document.querySelectorAll('nav button').forEach(b => b.onclick = () => go(b.dataset.m));
   $('#dataBtn').onclick = () => go('data');
+  $('#wordsBtn').onclick = () => go('words');
   window.addEventListener('hashchange', () => { const m = location.hash.slice(1); if (m !== mode) go(m); });
   renderFilters();
-  go(location.hash.slice(1) || store.get('vmode', 'cards'));
+  go(location.hash.slice(1) || (WORDS.length ? store.get('vmode', 'cards') : 'words'));
 }
 start();
 
